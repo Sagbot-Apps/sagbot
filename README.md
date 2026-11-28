@@ -178,6 +178,7 @@ file.
 |---|---|
 | `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. |
 | `get_latest_scan` | Returns the newest stored scan of a domain without scanning. |
+| `get_balance` | Returns your prepaid balance in USD and the top-up link. Free. |
 
 SagBot scans the public site, so deploy your fixes (or use a public preview URL) before you rescan.
 Limits: 3 scan calls a minute per account, MCP and Scan API together (stored answers count too); a rescan of the same site within 2 minutes returns the stored
@@ -213,7 +214,7 @@ Vercel and production: [sagbot.app/ci](https://sagbot.app/ci).
 ## AI visibility API
 
 Ask AI answer engines a question and see whether your brand is mentioned and cited, at what position, next to
-which competitors, and which URLs they cite: `POST https://api.sagbot.app/v1/check`, then poll
+which competitors, in what tone (positive, neutral or negative), and which URLs they cite: `POST https://api.sagbot.app/v1/check`, then poll
 `GET /v1/checks/{id}`. You pay per answer from your prepaid balance: $0.035 (ChatGPT, Google AI Overviews, Gemini,
 Google AI Mode, Perplexity) or $0.06 (Claude, ChatGPT API, Gemini API). Reference:
 [sagbot.app/docs/visibility-api](https://sagbot.app/docs/visibility-api); OpenAPI:
@@ -267,7 +268,7 @@ what runs. No subscription, and the balance doesn't expire. Full details: [sagbo
 
 **Top up** at [Account → Billing](https://sagbot.app/account/billing): $10, $25 or $50. $10 buys 100 re-scans or
 about 285 AI answers. Billing shows your balance, how many days it lasts at your usage, and spend per day, feature
-and site. When your balance drops below $2.00 we email you once. Failed AI engine runs go back to your balance.
+and site. When your balance drops below $2.00 we email you once. `GET https://api.sagbot.app/v1/balance` (or the MCP tool `get_balance`) reads it for free; a call refused for a low balance returns HTTP 402 with the top-up link. Failed AI engine runs go back to your balance.
 
 **Try AI visibility once for $1.** No balance needed: on [sagbot.app/ai-visibility](https://sagbot.app/ai-visibility)
 (or Dashboard → AI visibility) enter your brand, domain, country, language and one question, pay $1 by card, and get answers from five engines
