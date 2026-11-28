@@ -58,7 +58,7 @@ The checks fall into four groups:
 
 What a single scan covers:
 
-- `robots.txt` rules for 24 AI bots from OpenAI, Anthropic, Google, Perplexity, Apple, Meta, Amazon, Mistral, ByteDance, DuckDuckGo and Common Crawl
+- `robots.txt` rules for [24 AI bots](https://sagbot.app/ai-crawlers) from OpenAI, Anthropic, Google, Perplexity, Apple, Meta, Amazon, Mistral, ByteDance, DuckDuckGo and Common Crawl
 - `Content-Signal` (search, AI answers, AI training) and the IETF aipref `__usage_ai-training` group
 - XML sitemap, `llms.txt` and `llms-full.txt`
 - Markdown for agents (`Accept: text/markdown`) and `Link` headers
@@ -401,6 +401,7 @@ What it fetches, hard limits, how redirects work and how free tools behave: **[b
 
 - Website: [sagbot.app](https://sagbot.app/)
 - How SagBot works: [sagbot.app/bot](https://sagbot.app/bot)
+- AI crawler list, with a dated changelog: [sagbot.app/ai-crawlers](https://sagbot.app/ai-crawlers)
 - Who it's for: [sagbot.app/for](https://sagbot.app/for)
 - Free tools: [sagbot.app/tools](https://sagbot.app/tools)
 - Pricing (free scans, pay as you go for paid features): [sagbot.app/pricing](https://sagbot.app/pricing)
