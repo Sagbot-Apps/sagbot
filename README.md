@@ -178,6 +178,8 @@ file.
 |---|---|
 | `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. |
 | `get_latest_scan` | Returns the newest stored scan of a domain without scanning. |
+| `create_report` | Makes a white-label before/after report of a site for your client (scores before and after, checks fixed and broken, top fixes) with a fresh scan; $1.99, refunded if the scan fails. `dryRun: true` shows the period and price without charging. |
+| `find_ai_citations` | Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a domain or a keyword; up to 10 targets. $0.49 per lookup, the first one free, $0.24 back when nothing is found. |
 | `get_balance` | Returns your prepaid balance in USD and the top-up link. Free. |
 
 SagBot scans the public site, so deploy your fixes (or use a public preview URL) before you rescan.
