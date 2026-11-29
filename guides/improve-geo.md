@@ -25,7 +25,7 @@ Nothing else matters if the bot can't fetch your pages. Make sure `robots.txt` p
 block the AI search and user agents (`OAI-SearchBot`, `PerplexityBot`, `ChatGPT-User`, `Claude-User`
 and others). Blocking training bots is a separate choice.
 
-Full list of the 24 AI bots SagBot checks: [for/developers.md](../for/developers.md#let-ai-search-and-assistant-bots-in).
+Full list of the 25 AI bots SagBot checks: [for/developers.md](../for/developers.md#let-ai-search-and-assistant-bots-in).
 
 **SagBot reads** your `robots.txt` and its rules for each AI bot it knows.
 

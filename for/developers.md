@@ -52,14 +52,14 @@ Blocking `GPTBot` to keep your content out of training is a policy choice. Block
 linked in their answers. Check that a broad `Disallow: /` for `*` doesn't catch the search and user
 agents you meant to allow.
 
-The 24 AI bots SagBot checks, by what they do:
+The 25 AI bots SagBot checks, by what they do:
 
 | Operator | Training (opt-out is free) | Search | User-triggered |
 |---|---|---|---|
 | OpenAI | `GPTBot` | `OAI-SearchBot` | `ChatGPT-User` |
 | Anthropic | `ClaudeBot` | `Claude-SearchBot` | `Claude-User` |
 | Perplexity | | `PerplexityBot` | `Perplexity-User` |
-| Google | `Google-Extended` | | `Google-Agent` |
+| Google | `Google-Extended` | | `Google-Agent`, `Google-GeminiNotebook` |
 | Apple | `Applebot-Extended` | `Applebot` | |
 | Meta | `meta-externalagent` | `meta-webindexer` | `meta-externalfetcher` |
 | Amazon | `Amazonbot` | `Amzn-SearchBot` | `Amzn-User` |

@@ -59,7 +59,7 @@ Prefer not to count by hand? [SagBot’s AI crawler log analyzer](https://sagbot
 
 ```sh
 BOTS='GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User'
-BOTS="$BOTS|PerplexityBot|Perplexity-User|Google-Agent|Applebot|Bytespider|CCBot"
+BOTS="$BOTS|PerplexityBot|Perplexity-User|Google-Agent|Google-GeminiNotebook|Applebot|Bytespider|CCBot"
 BOTS="$BOTS|meta-externalagent|meta-webindexer|meta-externalfetcher|Amazonbot"
 BOTS="$BOTS|Amzn-SearchBot|Amzn-User|MistralAI-Training|MistralAI-Index"
 BOTS="$BOTS|MistralAI-User|DuckAssistBot"
@@ -76,7 +76,7 @@ zgrep -hE "${BOTS:?}" /var/log/nginx/access.log* \
 
 Anyone can send a request whose user agent says `GPTBot`, and scrapers do. To trust a visit, check the address it came from against the operator’s own list. The first command below lists the addresses that claimed to be `GPTBot`; swap in any other name.
 
-OpenAI, Anthropic, Perplexity, Amazon, Apple and Common Crawl publish their crawler IP ranges in their bot documentation. Google and Bing can also be checked by reverse DNS: the address must resolve to a `googlebot.com`, `google.com` or `googleusercontent.com` name for Google, or `search.msn.com` for Bing, and that name must resolve back to the same address. The second block shows the check with Google’s own example address. Apple (`applebot.apple.com`) and Common Crawl (`crawl.commoncrawl.org`) pass the same test.
+OpenAI, Anthropic, Perplexity, Amazon, Apple and Common Crawl publish their crawler IP ranges in their bot documentation. Google publishes one JSON file per crawler type, linked from its [verification page](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) (under `developers.google.com/static/crawling/ipranges/`). `Google-Agent` comes from its own list, `user-triggered-agents.json`, not from Googlebot’s, and some of its requests are also signed with Web Bot Auth (`Signature-Agent: g="https://agent.bot.goog"`). Google and Bing can also be checked by reverse DNS: the address must resolve to a `googlebot.com`, `google.com` or `googleusercontent.com` name for Google, or `search.msn.com` for Bing, and that name must resolve back to the same address. The second block shows the check with Google’s own example address. Apple (`applebot.apple.com`) and Common Crawl (`crawl.commoncrawl.org`) pass the same test.
 
 Meta and ByteDance publish no address list at the time of writing, so their visits can be counted but not verified.
 
