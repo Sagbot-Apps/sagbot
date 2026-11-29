@@ -261,7 +261,7 @@ What the same AI visibility job costs with monthly plans, and where a plan is ch
 | What | Price |
 |---|---|
 | Website scan, rescan, all free tools | Free (3 scans a day without an account, no daily limit with a free account) |
-| [Score monitoring](https://sagbot.app/monitoring): scheduled re-scans of any host of a verified domain (e.g. `example.com` and `dev.example.com`), with an email when its score changes. Weekly, Daily, or Instant (free hourly check of robots.txt, llms.txt and the homepage; a full scan only on change, plus one a week) | $0.10 per scan (about $3 a month daily, $0.43 weekly; Instant about $0.43 for a quiet site) |
+| [Score monitoring](https://sagbot.app/monitoring): scheduled re-scans of any host of a verified domain (e.g. `example.com` and `dev.example.com`), with an email when its score changes, or when a new bot on the [AI crawler list](https://sagbot.app/ai-crawlers) isn't in its robots.txt while other AI bots are. Weekly, Daily, or Instant (free hourly check of robots.txt, llms.txt and the homepage; a full scan only on change, plus one a week) | $0.10 per scan (about $3 a month daily, $0.43 weekly; Instant about $0.43 for a quiet site) |
 | [AI visibility](https://sagbot.app/dashboard/ai-visibility) answer from ChatGPT, Gemini, Perplexity, Google AI Overviews or AI Mode | $0.035 per answer |
 | AI visibility answer from Claude, ChatGPT API or Gemini API | $0.06 per answer |
 | AI citations lookup: where ChatGPT and Google AI Overviews link to a site or page, on the [AI Citation Checker](https://sagbot.app/tools/ai-citation-checker), the AI visibility dashboard, the API or MCP | $0.49 per lookup (first one per account free; $0.25 when nothing is found) |
