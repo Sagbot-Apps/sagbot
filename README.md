@@ -12,7 +12,7 @@
 **[SagBot](https://sagbot.app/) is a free AI-readiness checker.** Enter a domain and it runs 45 checks,
 then gives two scores out of 100: **Agent-ready** (can AI bots and agents reach and use the site) and
 **Answer-ready** (will AI answer engines such as ChatGPT, Perplexity and Gemini cite it). Every failing
-check comes with a fix written for coding agents: paste it into Claude Code, Cursor or Copilot.
+check comes with a fix written for coding agents: paste it into Claude Code, Cursor, Copilot or Codex.
 
 No install. About 20 seconds per scan. 3 free scans a day without an account; a free account gives you more.
 
@@ -372,7 +372,7 @@ doesn't crawl, so the rule takes effect at that scan.
 
 ### How do I apply the fixes?
 
-Copy one fix, or all of them as one prompt, paste it into Claude Code, Cursor or Copilot in your
+Copy one fix, or all of them as one prompt, paste it into Claude Code, Cursor, Copilot or Codex in your
 site's repo, and review the changes before you ship. Fixes are always in English. With a free account,
 your coding agent can also scan and fetch the fixes itself: see [Scan from your coding agent (MCP)](#scan-from-your-coding-agent-mcp).
 

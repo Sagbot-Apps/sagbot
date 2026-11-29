@@ -36,7 +36,7 @@ Can AI crawlers, search bots and agents reach the site and find machine-readable
 
 | Check | ID | Weight | Site types | Why it matters |
 |---|---|---|---|---|
-| [AI search & user agents allowed](https://www.rfc-editor.org/rfc/rfc9309) | `agent-ai-bots` | 3 | All | If AI search and assistant bots are blocked, your site can't be quoted or linked in AI answers. |
+| [AI search & user-triggered bots allowed](https://www.rfc-editor.org/rfc/rfc9309) | `agent-ai-bots` | 3 | All | If AI search and assistant bots are blocked, your site can't be quoted or linked in AI answers. |
 | [Content Signals](https://contentsignals.org/) | `agent-content-signals` | 1 | All | Content-Signal says how AI may use your content: search, answers, or training. |
 | [Web Bot Auth](https://datatracker.ietf.org/wg/webbotauth/about/) | `agent-web-bot-auth` | Advice | All | Only matters if you run bots: a key directory lets sites verify your signed requests. |
 

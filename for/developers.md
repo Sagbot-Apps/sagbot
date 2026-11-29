@@ -137,7 +137,7 @@ operate a crawler or agent; SagBot shows it as advice, not a score.
 ## See which of these your site passes
 
 Run a free scan at **[sagbot.app](https://sagbot.app/)**. Each failing check comes with a fix
-written for a coding agent: paste it into Claude Code, Cursor or Copilot.
+written for a coding agent: paste it into Claude Code, Cursor, Copilot or Codex.
 
 To keep them passing, add the [SagBot GitHub Action](https://sagbot.app/ci): a pull request that makes a check
 worse fails, with the details in a comment.
