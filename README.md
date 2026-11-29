@@ -360,7 +360,8 @@ Overviews and others your customers' questions and see whether they mention and 
 
 ### Will a scan slow my site down?
 
-No. A scan makes a handful of GET and HEAD requests. Each request stops after 8 seconds or 2 MB, and
+No. A scan makes about 25 to 30 small GET and HEAD requests: robots.txt, the homepage (as HTML and as
+Markdown), up to four sitemaps, llms.txt and a set of /.well-known files. Each request stops after 8 seconds or 2 MB, and
 a finished result is reused for an hour.
 
 ### Can a SagBot report appear in Google?

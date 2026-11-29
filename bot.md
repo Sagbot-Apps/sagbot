@@ -2,7 +2,7 @@
 
 **SagBot is the fetcher behind [sagbot.app](https://sagbot.app/).** It visits a site when someone
 asks for a scan of it or runs a free tool on it, or when the site's verified owner has turned on monitoring. It reads
-a handful of public files (the llms.txt generator: the `<head>` of up to 50 pages) and leaves. No crawling.
+about 25 to 30 public files (the llms.txt generator: the `<head>` of up to 50 pages) and leaves. No crawling.
 
 [README](README.md) · [Full page on sagbot.app](https://sagbot.app/bot)
 
