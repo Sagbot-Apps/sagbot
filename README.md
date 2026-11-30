@@ -267,7 +267,7 @@ What the same AI visibility job costs with monthly plans, and where a plan is ch
 | [AI visibility](https://sagbot.app/dashboard/ai-visibility) answer from ChatGPT, Gemini, Perplexity, Google AI Overviews or AI Mode | $0.035 per answer |
 | AI visibility answer from Claude, ChatGPT API or Gemini API | $0.06 per answer |
 | AI citations lookup: where ChatGPT and Google AI Overviews link to a site or page, on the [AI citation checker](https://sagbot.app/tools/ai-citation-checker), the AI visibility dashboard, the API or MCP | $0.49 per lookup (first one per account free; $0.25 when nothing is found) |
-| "Ask about this scan" on a report of your verified site: a question about a check or the whole scan, answered from that scan's results | $0.02 per question (first one per account free; refunded when no answer comes back) |
+| "Ask about this scan" on any scan report (signed in): a question about a check or the whole scan, answered from that scan's results | $0.02 per question (first one per account free; refunded when no answer comes back) |
 | New scan of a site that isn't your verified domain, via the [Scan API](#scan-api) or MCP, after 3 free a day (shared by both; your verified domains are always free) | $0.06 per scan |
 | [White-label badge](#add-a-score-badge-to-your-site) | $1 per site a month |
 | [Agency report](https://sagbot.app/agency-reports): a white-label, frozen report on any site for your client (scores before and after, fixed and broken checks, top fixes, AI visibility), fresh scan included | $1.99 per report |
