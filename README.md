@@ -274,7 +274,7 @@ What the same AI visibility job costs with monthly plans, and where a plan is ch
 
 **Top up** at [Account → Billing](https://sagbot.app/account/billing): $10, $25 or $50. $10 buys 100 re-scans or
 about 285 AI answers. Billing shows your balance, how many days it lasts at your usage, and spend per day, feature
-and site. When your balance drops below $2.00 we email you once. `GET https://api.sagbot.app/v1/balance` (or the MCP tool `get_balance`) reads it for free; a call refused for a low balance returns HTTP 402 with the top-up link. Failed AI engine runs go back to your balance.
+and site. When your balance drops below $5.00, or the amount you set in Billing ($1–$1,000), we email you once until your next top-up. `GET https://api.sagbot.app/v1/balance` (or the MCP tool `get_balance`) reads it for free; a call refused for a low balance returns HTTP 402 with the top-up link. Failed AI engine runs go back to your balance.
 
 **Try AI visibility once for $1.** No balance needed: on [sagbot.app/ai-visibility](https://sagbot.app/ai-visibility)
 (or Dashboard → AI visibility) enter your brand, domain, country, language and one question, pay $1 by card, and get answers from five engines
