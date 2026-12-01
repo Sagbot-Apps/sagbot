@@ -244,6 +244,7 @@ Need one answer instead of a full scan? Each [free tool](https://sagbot.app/tool
 | [AI crawler log analyzer](https://sagbot.app/tools/ai-crawler-log-analyzer) | Which AI crawlers visit my site, are they genuine, which pages fail for them, and how much of my traffic is AI against people and other bots, day by day? Reads your access log in the browser; nothing is uploaded. |
 | [Schema checker](https://sagbot.app/tools/schema-checker) | Is the JSON-LD on this homepage valid? |
 | [Schema markup generator](https://sagbot.app/tools/schema-markup-generator) | Build JSON-LD for Organization, LocalBusiness, Product, Article, FAQPage and more, prefilled from a page's own markup, then copy it. |
+| [AI-citable chart generator](https://sagbot.app/tools/ai-citable-chart-generator) | Turn CSV or spreadsheet cells into one HTML snippet AI answers can quote: the finding as a title and a summary, an SVG chart, the numbers as a table and Dataset JSON-LD. Runs in the browser; SVG and PNG downloads for social posts. |
 | [JSON-LD visualizer](https://sagbot.app/tools/json-ld-visualizer) | Which entities does this page's JSON-LD describe, how do they link, and roughly how may search show them? |
 | [Open Page Rank checker](https://sagbot.app/tools/open-page-rank-checker) | What is this domain's Open Page Rank score? |
 | [SSL checker](https://sagbot.app/tools/ssl-checker) | What SSL/TLS grade does this site get? |
