@@ -33,7 +33,7 @@ At most these requests, in this order. `robots.txt` comes first and can stop the
 | `GET /` with `Accept: text/markdown` | Your homepage again, this time asking for Markdown. |
 | `GET /sitemap.xml` | The sitemaps listed in `robots.txt` (up to three), then `/sitemap.xml`, until one loads. |
 | `GET /llms.txt`, `/llms-full.txt` | Your llms.txt files, if they exist. |
-| `GET /.well-known/*` | Agent discovery files such as `api-catalog`, OAuth / OpenID metadata, MCP server cards, `agent-card.json` and `ai-catalog.json`. |
+| `GET /.well-known/*` | Agent discovery files such as `api-catalog`, OAuth / OpenID metadata, MCP server cards, `agent-card.json`, `ard.json` and `ai-catalog.json`. |
 
 If your homepage redirects to another site, SagBot scans that site instead, starting from its
 homepage and honouring its `robots.txt`. Every other request stays on the scanned site: redirects

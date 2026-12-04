@@ -65,7 +65,7 @@ What a single scan covers:
 - Search for agents: a site search endpoint at `/.well-known/search` with `agent:*` meta tags (Cloudflare Search for Agents)
 - JSON-LD, Organization / Person entity, `sameAs`, OpenGraph, meta description, title, canonical, `hreflang`
 - Concise answer paragraphs, question headings, FAQPage / QAPage schema, author and date
-- Agent protocols for APIs and apps: RFC 9727 API catalog, OAuth / OIDC discovery, RFC 9728 protected resource metadata, MCP server card, A2A agent card, agent skills index, `ai-catalog`, `auth.md`, WebMCP
+- Agent protocols for APIs and apps: RFC 9727 API catalog, OAuth / OIDC discovery, RFC 9728 protected resource metadata, MCP server card, A2A agent card, agent skills index, ARD manifest (`ard.json`), `auth.md`, WebMCP
 - Agentic commerce for shops: Universal Commerce Protocol (UCP), Agentic Commerce Protocol (ACP), x402, MPP
 
 Pick a site type before scanning (**Content site**, **API or app**, **Shop**) and SagBot runs the

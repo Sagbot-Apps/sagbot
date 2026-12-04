@@ -96,7 +96,7 @@ through the UI. Register tools with `document.modelContext.registerTool()`, or a
 Run a free scan at **[sagbot.app](https://sagbot.app/)** and choose **API or app**. Each failing
 check comes with a fix to paste into a coding agent.
 
-SagBot also checks an agent skills index, an `ai-catalog` and Personal Agent Protocol discovery for
+SagBot also checks an agent skills index, an ARD manifest (`ard.json`) and Personal Agent Protocol discovery for
 API and app sites. See [all 45 checks](../checks.md#protocol-discovery).
 
 ---

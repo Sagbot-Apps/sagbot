@@ -52,7 +52,7 @@ Can AI crawlers, search bots and agents reach the site and find machine-readable
 | [Agent skills index](https://github.com/cloudflare/agent-skills-discovery-rfc) | `agent-skills-index` | 1 | API or app | A skills index hands agents ready-made instructions for using your site. |
 | [WebMCP tools](https://webmachinelearning.github.io/webmcp/) | `agent-webmcp` | Advice | API or app | WebMCP lets in-browser agents call your site's actions as tools instead of clicking around. |
 | [auth.md](https://github.com/workos/auth.md) | `agent-auth-md` | Advice | API or app | auth.md tells agents how to register and get credentials for your service. |
-| [Agentic resource discovery (ai-catalog)](https://agenticresourcediscovery.org/) | `agent-ard` | Advice | API or app | An ai-catalog lists every agent-facing resource (MCP servers, agents, skills) in one manifest. |
+| [Agentic resource discovery (ard.json)](https://agenticresourcediscovery.org/) | `agent-ard` | Advice | API or app | An ard.json manifest lists your agent-facing resources (MCP servers, APIs, agents, skills) so AI clients can find them by task. |
 | [Personal Agent Protocol](https://personalagentprotocol.org/docs/spec) | `agent-pap` | Advice | API or app | Discovery that tells personal agents which organisation runs the site and what it supports. |
 
 ### Commerce
