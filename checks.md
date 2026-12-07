@@ -78,7 +78,7 @@ The classic search basics that AI answers are still built on.
 | [HTTPS](https://developers.google.com/search/docs/appearance/page-experience) | `seo-https` | 1 | Indexing | Search engines and AI agents prefer, and some require, secure pages. |
 | [hreflang sanity](https://developers.google.com/search/docs/specialty/international/localized-versions) | `seo-hreflang` | 1 | Indexing | Broken hreflang can show the wrong language version in search and AI answers. |
 | [Page title](https://developers.google.com/search/docs/appearance/title-link) | `seo-title` | 3 | Snippet | The `<title>` is the headline search engines and AI answers show for your site. |
-| [Snippets allowed](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) | `seo-snippet-controls` | 2 | Snippet | Google shows a page in AI Overviews and AI Mode only if it may show a snippet of it. |
+| [Snippets allowed](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) | `seo-snippet-controls` | 2 | Snippet | Google shows a page in AI Overviews and AI Mode only if it may show a snippet of it. A whole site can also be switched off with the Search generative AI control in Search Console, which no scan can see. |
 | [Meta description](https://developers.google.com/search/docs/appearance/snippet) | `seo-meta-description` | 2 | Snippet | A good description is often used as the snippet under your result. |
 | [OpenGraph tags](https://ogp.me/) | `seo-opengraph` | 2 | Snippet | OpenGraph tags control how links to your site look when shared or previewed. |
 
