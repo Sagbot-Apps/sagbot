@@ -283,6 +283,12 @@ and site. When your balance drops below $5.00, or the amount you set in Billing 
 nothing comes back even then, $1 goes to your balance. The brand and question stay in your dashboard, so after a
 top-up you can run them again on all engines or on a schedule.
 
+**Full AI visibility report, $59.99 once.** No balance needed: on [ai.sagbot.app](https://ai.sagbot.app/) enter
+your website and get a free draft of up to 20 questions buyers ask AI about your market, with your competitors. Edit
+the list, pay $59.99 by card, and the report shows how often ChatGPT, Google AI Overviews, Google AI Mode, Gemini and
+Perplexity name you and each competitor (every question asked twice), the pages ChatGPT and Google AI Overviews
+cite, a check of your site and an action plan. The report is in English.
+
 **Agency reports.** Set your brand (name, logo, colour, contact) under Dashboard → Reports, then generate a report on any site from the dashboard, `POST https://api.sagbot.app/v1/reports` or the MCP tool `create_report`. Each report is a web page under your brand with no SagBot name on it, prints to PDF and never changes after it is made. Weekly or monthly schedules continue each report where the last one ended. What a report shows, prices and a live sample: [sagbot.app/agency-reports](https://sagbot.app/agency-reports). API reference: [sagbot.app/docs/scan-api#reports](https://sagbot.app/docs/scan-api#reports).
 
 **Agencies and teams.** Running SagBot on many sites or for clients? Write to
