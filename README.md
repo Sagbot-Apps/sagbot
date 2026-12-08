@@ -158,6 +158,11 @@ Clients with a config file take the URL alone:
 | Windsurf | `~/.config/devin/mcp_config.json` | `serverUrl` instead of `url` |
 | VS Code (Copilot agent mode) | `.vscode/mcp.json` | `{ "servers": { "sagbot": { "type": "http", "url": "https://mcp.sagbot.app/mcp" } } }` |
 | OpenAI Codex CLI | `~/.codex/config.toml` | `[mcp_servers.sagbot]` with `url = "https://mcp.sagbot.app/mcp"`, then `codex mcp login sagbot` |
+| Antigravity | `~/.gemini/config/mcp_config.json` | `serverUrl` instead of `url`, then `/mcp` → Authenticate and paste the code back |
+| Kiro | `~/.kiro/settings/mcp.json` | `{ "mcpServers": { "sagbot": { "url": "https://mcp.sagbot.app/mcp" } } }`, sign-in opens on connect |
+| Amp | `~/.config/amp/settings.json` | `{ "amp.mcpServers": { "sagbot": { "url": "https://mcp.sagbot.app/mcp" } } }`, sign-in opens when Amp starts |
+| OpenCode | none, a command | `opencode mcp add sagbot --global --url https://mcp.sagbot.app/mcp`, then `opencode mcp auth sagbot` |
+| Grok Build | none, a command | `grok mcp add --transport http sagbot https://mcp.sagbot.app/mcp`, then `/mcps` → `i` |
 
 Connected apps are listed in [Account → Credentials](https://sagbot.app/account/credentials), where you can revoke
 each one.
