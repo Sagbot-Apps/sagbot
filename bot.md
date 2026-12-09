@@ -20,7 +20,8 @@ Each request is also signed with [Web Bot Auth](https://developers.cloudflare.co
 (HTTP message signatures, Ed25519): `Signature-Agent: "https://sagbot.app"` plus `Signature-Input` and
 `Signature` headers. The public key is at
 [`https://sagbot.app/.well-known/http-message-signatures-directory`](https://sagbot.app/.well-known/http-message-signatures-directory),
-so you can check a request really comes from SagBot.
+so you can check a request really comes from SagBot. Cloudflare accepted SagBot in its bot directory in December 2026,
+so on sites behind Cloudflare its signed requests are recognised as SagBot.
 
 ## What does a scan fetch?
 
