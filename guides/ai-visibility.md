@@ -39,7 +39,8 @@ your reputation over time.
 
 Measuring them takes a different kind of tool: one that asks assistants the same questions on a
 schedule and records who gets named. SagBot has one, AI visibility, paid per answer; the site scan
-stays free.
+stays free. For Google AI Overviews, each check also lists Google's top 10 for the same search and
+marks the pages the Overview cites, so you see whether you rank without being cited.
 
 Not sure which questions to track? [SagBot’s AI prompt research](https://sagbot.app/tools/ai-prompt-finder) writes about 20 from your homepage and checks the first 5 in ChatGPT, free with an account. To see where AI already links to you, the [AI Citation Checker](https://sagbot.app/tools/ai-citation-checker) lists the questions ChatGPT and Google AI Overviews answer with a link to your site or one of its pages (first lookup free with an account, Google AI Overviews only).
 
