@@ -184,7 +184,7 @@ file.
 | `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. |
 | `get_latest_scan` | Returns the newest stored scan of a domain without scanning. |
 | `create_report` | Makes a white-label before/after report of a site for your client (scores before and after, checks fixed and broken, top fixes) with a fresh scan; $1.99, refunded if the scan fails. `dryRun: true` shows the period and price without charging. |
-| `find_ai_citations` | Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a domain or a keyword; up to 10 targets. $0.49 per lookup, the first one free, $0.24 back when nothing is found. |
+| `find_ai_citations` | Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a domain or a keyword; up to 10 targets. $0.49 per lookup, the first one free (Google AI Overviews only), $0.24 back when nothing is found. |
 | `get_balance` | Returns your prepaid balance in USD and the top-up link. Free. |
 | `explain_check` | Explains up to 20 checks by id: what each checks, why it matters, its weight and spec, and a generic fix (example.com stands for your site). Free. |
 | `check_ai_answer` | Checks an AI answer you already have (pasted from ChatGPT, Perplexity, Gemini…) for a brand: mentioned or not, its position among the competitors you list, which cited sources are on its domain, and snippets. Plain text matching, no AI call. Free. |
@@ -232,7 +232,7 @@ Google AI Mode, Perplexity) or $0.06 (Claude, ChatGPT API, Gemini API). Referenc
 To see where AI already cites a site or one page, use the
 [AI citation checker](https://sagbot.app/tools/ai-citation-checker) (signed in; a result can be shared by link) or
 `POST https://api.sagbot.app/v1/mentions` (MCP tool `find_ai_citations`). Both return the questions ChatGPT and Google AI Overviews answer with a link to it, with each
-answer, the pages cited and how often the question is asked. $0.49 per lookup; the first one per account is free,
+answer, the pages cited and how often the question is asked. $0.49 per lookup; the first one per account is free (Google AI Overviews only),
 and a lookup that finds nothing gets $0.24 back, so it costs $0.25.
 
 ## Free tools
@@ -272,7 +272,7 @@ What the same AI visibility job costs with monthly plans, and where a plan is ch
 | [Score monitoring](https://sagbot.app/monitoring): scheduled re-scans of any host of a verified domain (e.g. `example.com` and `dev.example.com`), with an email when its score changes, or when a new bot on the [AI crawler list](https://sagbot.app/ai-crawlers) isn't in its robots.txt while other AI bots are. Weekly, Daily, or Instant (free hourly check of robots.txt, llms.txt and the homepage; a full scan only on change, plus one a week) | $0.10 per scan (about $3 a month daily, $0.43 weekly; Instant about $0.43 for a quiet site) |
 | [AI visibility](https://sagbot.app/dashboard/ai-visibility) answer from ChatGPT, Gemini, Perplexity, Google AI Overviews or AI Mode | $0.035 per answer |
 | AI visibility answer from Claude, ChatGPT API or Gemini API | $0.06 per answer |
-| AI citations lookup: where ChatGPT and Google AI Overviews link to a site or page, on the [AI citation checker](https://sagbot.app/tools/ai-citation-checker), the AI visibility dashboard, the API or MCP | $0.49 per lookup (first one per account free; $0.25 when nothing is found) |
+| AI citations lookup: where ChatGPT and Google AI Overviews link to a site or page, on the [AI citation checker](https://sagbot.app/tools/ai-citation-checker), the AI visibility dashboard, the API or MCP | $0.49 per lookup (first one per account free, Google AI Overviews only; $0.25 when nothing is found) |
 | "Ask about this scan" on any scan report (signed in): a question about a check or the whole scan, answered from that scan's results | $0.02 per question (first one per account free; refunded when no answer comes back) |
 | New scan of a site that isn't your verified domain, via the [Scan API](#scan-api) or MCP, after 3 free a day (shared by both; your verified domains are always free) | $0.06 per scan |
 | [White-label badge](#add-a-score-badge-to-your-site) | $1 per site a month |
