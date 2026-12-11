@@ -184,7 +184,7 @@ file.
 | `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. |
 | `get_latest_scan` | Returns the newest stored scan of a domain without scanning. |
 | `create_report` | Makes a white-label before/after report of a site for your client (scores before and after, checks fixed and broken, top fixes) with a fresh scan; $1.99, refunded if the scan fails. `dryRun: true` shows the period and price without charging. |
-| `find_ai_citations` | Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a domain or a keyword; up to 10 targets. $0.49 per lookup, the first one free (Google AI Overviews only), $0.24 back when nothing is found. |
+| `find_ai_citations` | Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a domain or a keyword; up to 10 targets. $0.49 per lookup, the first one free (Google AI Overviews only), $0.24 back when nothing is found. Also lists the domains cited alongside, the brands named alongside and the brand's monthly AI search volume. |
 | `get_balance` | Returns your prepaid balance in USD and the top-up link. Free. |
 | `explain_check` | Explains up to 20 checks by id: what each checks, why it matters, its weight and spec, and a generic fix (example.com stands for your site). Free. |
 | `check_ai_answer` | Checks an AI answer you already have (pasted from ChatGPT, Perplexity, Gemini…) for a brand: mentioned or not, its position among the competitors you list, which cited sources are on its domain, and snippets. Plain text matching, no AI call. Free. |
@@ -233,7 +233,10 @@ To see where AI already cites a site or one page, use the
 [AI citation checker](https://sagbot.app/tools/ai-citation-checker) (signed in; a result can be shared by link) or
 `POST https://api.sagbot.app/v1/mentions` (MCP tool `find_ai_citations`). Both return the questions ChatGPT and Google AI Overviews answer with a link to it, with each
 answer, the pages cited and how often the question is asked. $0.49 per lookup; the first one per account is free (Google AI Overviews only),
-and a lookup that finds nothing gets $0.24 back, so it costs $0.25.
+and a lookup that finds nothing gets $0.24 back, so it costs $0.25. Every lookup also lists the domains cited in the
+same answers, the brands ChatGPT names alongside, and how often people ask AI about the brand (12 months). Answers
+come from a 7-day cache shared by all users, at the same price. Signed in, a whole domain first gets a free card
+(totals, top questions and the lists above; 3 new domains a day), with the full lookup one click away.
 
 ## Free tools
 
