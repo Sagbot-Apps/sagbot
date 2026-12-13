@@ -52,7 +52,7 @@ Blocking `GPTBot` to keep your content out of training is a policy choice. Block
 linked in their answers. Check that a broad `Disallow: /` for `*` doesn't catch the search and user
 agents you meant to allow.
 
-The 25 AI bots SagBot checks, by what they do:
+The 28 AI bots SagBot checks, by what they do:
 
 | Operator | Training (opt-out is free) | Search | User-triggered |
 |---|---|---|---|
@@ -64,6 +64,7 @@ The 25 AI bots SagBot checks, by what they do:
 | Meta | `meta-externalagent` | `meta-webindexer` | `meta-externalfetcher` |
 | Amazon | `Amazonbot` | `Amzn-SearchBot` | `Amzn-User` |
 | Mistral | `MistralAI-Training` | `MistralAI-Index` | `MistralAI-User` |
+| Moonshot (Kimi) | `KimiBot` | `Kimi-SearchBot` | `Kimi-User` |
 | ByteDance | `Bytespider` | | |
 | Common Crawl | `CCBot` | | |
 | DuckDuckGo | | `DuckAssistBot` | |

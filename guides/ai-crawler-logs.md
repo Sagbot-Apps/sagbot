@@ -14,7 +14,7 @@ Your robots.txt, and the AI bots table in a SagBot report, say which crawlers ma
 
 AI crawlers come for one of three reasons. Training crawlers collect pages to train models. Search crawlers build the index an assistant searches when it answers. User agents fetch a page live because someone just asked the assistant about it. Visits from the last two are the ones that can lead to a citation.
 
-OpenAI sends `GPTBot` for training, `OAI-SearchBot` for search and `ChatGPT-User` for live requests. Anthropic sends `ClaudeBot`, `Claude-SearchBot` and `Claude-User`; Perplexity sends `PerplexityBot` and `Perplexity-User`. Meta uses `meta-externalagent`, `meta-webindexer` and `meta-externalfetcher`, Amazon uses `Amazonbot`, `Amzn-SearchBot` and `Amzn-User`, and Mistral and DuckDuckGo send `MistralAI-User` and `DuckAssistBot`. `Bytespider` (ByteDance) and `CCBot` (Common Crawl, an open archive many models are trained on) collect training data.
+OpenAI sends `GPTBot` for training, `OAI-SearchBot` for search and `ChatGPT-User` for live requests. Anthropic sends `ClaudeBot`, `Claude-SearchBot` and `Claude-User`; Perplexity sends `PerplexityBot` and `Perplexity-User`. Meta uses `meta-externalagent`, `meta-webindexer` and `meta-externalfetcher`, Amazon uses `Amazonbot`, `Amzn-SearchBot` and `Amzn-User`, and Mistral and DuckDuckGo send `MistralAI-User` and `DuckAssistBot`. Moonshot (Kimi) sends `Kimi-SearchBot` and `Kimi-User`. `Bytespider` (ByteDance), `KimiBot` (Moonshot) and `CCBot` (Common Crawl, an open archive many models are trained on) collect training data.
 
 Two names you won’t find in a log: `Google-Extended` and `Applebot-Extended` are robots.txt rules, not crawlers. Google fetches pages with `Googlebot` and Apple with `Applebot`; the Extended rules only decide whether what they fetched may be used for AI. Google’s agent for live user requests, `Google-Agent`, does appear by name.
 
@@ -62,7 +62,7 @@ BOTS='GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User'
 BOTS="$BOTS|PerplexityBot|Perplexity-User|Google-Agent|Google-GeminiNotebook|Applebot|Bytespider|CCBot"
 BOTS="$BOTS|meta-externalagent|meta-webindexer|meta-externalfetcher|Amazonbot"
 BOTS="$BOTS|Amzn-SearchBot|Amzn-User|MistralAI-Training|MistralAI-Index"
-BOTS="$BOTS|MistralAI-User|DuckAssistBot"
+BOTS="$BOTS|MistralAI-User|DuckAssistBot|KimiBot|Kimi-SearchBot|Kimi-User"
 awk -F'"' '{print $6}' /var/log/nginx/access.log \
   | grep -Eo "$BOTS" | sort | uniq -c | sort -rn
 ```
@@ -76,7 +76,7 @@ zgrep -hE "${BOTS:?}" /var/log/nginx/access.log* \
 
 Anyone can send a request whose user agent says `GPTBot`, and scrapers do. To trust a visit, check the address it came from against the operator’s own list. The first command below lists the addresses that claimed to be `GPTBot`; swap in any other name.
 
-OpenAI, Anthropic, Perplexity, Amazon, Apple and Common Crawl publish their crawler IP ranges in their bot documentation. Google publishes one JSON file per crawler type, linked from its [verification page](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) (under `developers.google.com/static/crawling/ipranges/`). `Google-Agent` comes from its own list, `user-triggered-agents.json`, not from Googlebot’s, and some of its requests are also signed with Web Bot Auth (`Signature-Agent: g="https://agent.bot.goog"`). Google and Bing can also be checked by reverse DNS: the address must resolve to a `googlebot.com`, `google.com` or `googleusercontent.com` name for Google, or `search.msn.com` for Bing, and that name must resolve back to the same address. The second block shows the check with Google’s own example address. Apple (`applebot.apple.com`) and Common Crawl (`crawl.commoncrawl.org`) pass the same test.
+OpenAI, Anthropic, Perplexity, Amazon, Apple and Common Crawl publish their crawler IP ranges in their bot documentation. Kimi publishes one list for all three of its bots, but it holds only four addresses, dated May 2026, and Kimi says its IPs change. Google publishes one JSON file per crawler type, linked from its [verification page](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) (under `developers.google.com/static/crawling/ipranges/`). `Google-Agent` comes from its own list, `user-triggered-agents.json`, not from Googlebot’s, and some of its requests are also signed with Web Bot Auth (`Signature-Agent: g="https://agent.bot.goog"`). Google and Bing can also be checked by reverse DNS: the address must resolve to a `googlebot.com`, `google.com` or `googleusercontent.com` name for Google, or `search.msn.com` for Bing, and that name must resolve back to the same address. The second block shows the check with Google’s own example address. Apple (`applebot.apple.com`) and Common Crawl (`crawl.commoncrawl.org`) pass the same test.
 
 Meta and ByteDance publish no address list at the time of writing, so their visits can be counted but not verified.
 
