@@ -293,7 +293,8 @@ nothing comes back even then, $1 goes to your balance. The brand and question st
 top-up you can run them again on all engines or on a schedule.
 
 **Full AI visibility report, $59.99 once.** No balance needed: on [ai.sagbot.app](https://ai.sagbot.app/) enter
-your website and get a free draft of up to 20 questions buyers ask AI about your market, with your competitors. Edit
+your website and get a free draft of up to 20 questions buyers ask AI about your market, with your competitors. The
+free preview also asks ChatGPT the top 5 questions and shows how many answers named you and who was named instead. Edit
 the list, pay $59.99 by card, and the report shows how often ChatGPT, Google AI Overviews, Google AI Mode, Gemini and
 Perplexity name you and each competitor (every question asked twice), the pages ChatGPT and Google AI Overviews
 cite, a check of your site and an action plan. The report is in English.
