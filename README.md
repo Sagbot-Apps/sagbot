@@ -9,7 +9,7 @@
 [![SSL Labs grade for sagbot.app: A+](https://img.shields.io/badge/SSL%20Labs-A%2B-brightgreen)](https://www.ssllabs.com/ssltest/analyze.html?d=sagbot.app&latest)
 [![PageSpeed Insights performance for sagbot.app, desktop: 99](https://img.shields.io/badge/PageSpeed%20Insights-99-brightgreen)](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fsagbot.app%2F&form_factor=desktop)
 
-**[SagBot](https://sagbot.app/) is a free AI-readiness checker.** Enter a domain and it runs 45 checks,
+**[SagBot](https://sagbot.app/) is a free AI-readiness checker.** Enter a domain and it runs 50 checks,
 then gives two scores out of 100: **Agent-ready** (can AI bots and agents reach and use the site) and
 **Answer-ready** (will AI answer engines such as ChatGPT, Perplexity and Gemini cite it). Every failing
 check comes with a fix written for coding agents: paste it into Claude Code, Cursor, Copilot or Codex.
@@ -25,7 +25,7 @@ No install. About 20 seconds per scan. 3 free scans a day without an account; a 
 
 **Run a scan:** [sagbot.app](https://sagbot.app/) ·
 **Scan from a link:** `https://sagbot.app/?domain=example.com` ·
-**All 45 checks:** [checks.md](checks.md)
+**All 50 checks:** [checks.md](checks.md)
 
 ## Contents
 
@@ -331,7 +331,7 @@ AI readiness isn't one team's job. Each check lands with whoever owns that part 
 
 ### What is SagBot?
 
-SagBot is a free AI-readiness checker. Enter a domain and it runs 45 checks, then gives two scores
+SagBot is a free AI-readiness checker. Enter a domain and it runs 50 checks, then gives two scores
 out of 100: Agent-ready and Answer-ready, with a copy-paste fix for every failing check.
 
 ### Why is it called SagBot?
@@ -379,8 +379,9 @@ Overviews and others your customers' questions and see whether they mention and 
 
 ### Will a scan slow my site down?
 
-No. A scan makes about 25 to 30 small GET and HEAD requests: robots.txt, the homepage (as HTML and as
-Markdown), up to four sitemaps, llms.txt and a set of /.well-known files. Each request stops after 8 seconds or 2 MB, and
+No. A scan makes about 31 to 40 small requests, almost all GET and HEAD: robots.txt, the homepage (as HTML, as
+Markdown and as a conditional request), up to four sitemaps, llms.txt, a set of /.well-known files, a made-up
+404 page, OpenAPI paths and, if your server card names an MCP server, at most three POSTs to it (never a tool call). Each request stops after 8 seconds or 2 MB, and
 a finished result is reused for an hour.
 
 ### Can a SagBot report appear in Google?

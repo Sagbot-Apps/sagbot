@@ -2,7 +2,7 @@
 
 **SagBot is the fetcher behind [sagbot.app](https://sagbot.app/).** It visits a site when someone
 asks for a scan of it or runs a free tool on it, or when the site's verified owner has turned on monitoring. It reads
-about 25 to 30 public files (the llms.txt generator: the `<head>` of up to 50 pages) and leaves. No crawling.
+about 31 to 40 public files (the llms.txt generator: the `<head>` of up to 50 pages) and leaves. No crawling.
 
 [README](README.md) · [Full page on sagbot.app](https://sagbot.app/bot)
 
@@ -30,11 +30,14 @@ At most these requests, in this order. `robots.txt` comes first and can stop the
 | Request | What it is |
 |---|---|
 | `GET /robots.txt` | Always the first request. If it opts SagBot out, nothing else is fetched. |
-| `GET /` | Your homepage, as HTML. |
+| `GET /` | Your homepage, as HTML, and once more with its own ETag or Last-Modified if it sends one, to see whether it answers 304. |
 | `GET /` with `Accept: text/markdown` | Your homepage again, this time asking for Markdown. |
 | `GET /sitemap.xml` | The sitemaps listed in `robots.txt` (up to three), then `/sitemap.xml`, until one loads. |
 | `GET /llms.txt`, `/llms-full.txt` | Your llms.txt files, if they exist. |
 | `GET /.well-known/*` | Agent discovery files such as `api-catalog`, OAuth / OpenID metadata, MCP server cards, `agent-card.json`, `ard.json` and `ai-catalog.json`. |
+| `GET` a made-up path, and the same name under `/api/` as JSON | Missing pages should answer 404, and an API's errors should come as JSON. |
+| `GET /openapi.json`, `/openapi.yaml`, `/swagger.json` and two more usual paths | OpenAPI descriptions, plus up to three the site names in its API catalog, `Link` header or a `link rel=service-desc` tag in its HTML. |
+| `POST` to your MCP server | Only if your server card names one on your site: `initialize` (or `server/discover`) and `tools/list`, to see that it answers and what tools it lists. At most three POSTs, never a tool call. |
 
 If your homepage redirects to another site, SagBot scans that site instead, starting from its
 homepage and honouring its `robots.txt`. Every other request stays on the scanned site: redirects
@@ -57,7 +60,7 @@ site gets no scheduled visits. A monitored site gets:
 
 - an hourly light check (Instant monitoring): three requests (plus any redirects), for `/robots.txt`, `/llms.txt` and the homepage, to
   see whether any of them changed;
-- a full scan daily, weekly or when the light check sees a change, about 25 to 30 requests each.
+- a full scan daily, weekly or when the light check sees a change, about 31 to 40 requests each.
 
 A `robots.txt` that opts SagBot out (see below) limits both to a single `robots.txt` request: SagBot reads it first and fetches nothing else.
 
@@ -87,7 +90,7 @@ page body or other subdomains. The draft is kept for an hour, so repeat requests
 
 ## What are the hard limits?
 
-- GET and HEAD requests only
+- GET and HEAD requests, plus at most three POSTs to the MCP server your server card names: the handshake (`initialize` and `notifications/initialized`, or `server/discover`) and `tools/list`, never a tool call
 - Gives up on a request after 8 seconds
 - Stops reading a response after 2 MB (Open Graph preview images: counted up to 8 MB, at most 2 MB kept)
 - Public hostnames only: no IP addresses, private networks or custom ports

@@ -1,6 +1,6 @@
-# All 45 SagBot checks: AI readiness, SEO, GEO and AEO
+# All 50 SagBot checks: AI readiness, SEO, GEO and AEO
 
-SagBot runs 45 checks on a site and groups them into four buckets. **Agent** checks make up the
+SagBot runs 50 checks on a site and groups them into four buckets. **Agent** checks make up the
 Agent-ready score. **SEO**, **GEO** and **AEO** checks make up the Answer-ready score (the average of
 the three). Each check below lists its weight in its bucket and the site types it runs for, and links to the spec or documentation it follows.
 
@@ -23,6 +23,7 @@ Can AI crawlers, search bots and agents reach the site and find machine-readable
 | [robots.txt](https://www.rfc-editor.org/rfc/rfc9309) | `agent-robots` | 3 | All | robots.txt is the file crawlers and AI agents read first to learn what they may fetch. |
 | [XML sitemap](https://www.sitemaps.org/protocol.html) | `agent-sitemap` | 2 | All | A sitemap lists every page so crawlers and agents don't have to discover them by following links. |
 | [Link headers](https://www.rfc-editor.org/rfc/rfc8288) | `agent-link-headers` | 2 | All | Link response headers point agents at machine-readable versions of your site without parsing HTML. |
+| [404 for missing pages](https://www.rfc-editor.org/rfc/rfc9110.html#name-404-not-found) | `agent-not-found` | Advice | All | A 404 tells agents and crawlers a page isn’t there; answering 200 makes every guessed URL, llms.txt or /.well-known file look real. |
 
 ### Content
 
@@ -31,6 +32,7 @@ Can AI crawlers, search bots and agents reach the site and find machine-readable
 | [Markdown for agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) | `agent-markdown` | 3 | All | Serving Markdown on `Accept: text/markdown` gives agents clean text with fewer tokens than HTML. |
 | [Search for agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) | `agent-search` | Advice | All | A search endpoint lets agents find the right page with one request instead of crawling the site. |
 | [llms.txt](https://llmstxt.org/) | `agent-llms-txt` | 3 | All | llms.txt gives language models a curated, plain-text map of your site. |
+| [HTTP caching](https://www.rfc-editor.org/rfc/rfc9111.html) | `agent-http-caching` | Advice | All | Cache-Control and a validator (ETag or Last-Modified) let agents and crawlers fetch a page again only when it changed. |
 
 ### Bot access
 
@@ -54,6 +56,9 @@ Can AI crawlers, search bots and agents reach the site and find machine-readable
 | [auth.md](https://github.com/workos/auth.md) | `agent-auth-md` | Advice | API or app | auth.md tells agents how to register and get credentials for your service. |
 | [Agentic resource discovery (ard.json)](https://agenticresourcediscovery.org/) | `agent-ard` | Advice | API or app | An ard.json manifest lists your agent-facing resources (MCP servers, APIs, agents, skills) so AI clients can find them by task. |
 | [Personal Agent Protocol](https://personalagentprotocol.org/docs/spec) | `agent-pap` | Advice | API or app | Discovery that tells personal agents which organisation runs the site and what it supports. |
+| [OpenAPI description](https://spec.openapis.org/oas/latest.html) | `agent-openapi` | Advice | API or app | An OpenAPI description tells an agent every endpoint of your API, its parameters and answers, so it can call the API without reading docs. |
+| [Structured errors (problem+json)](https://www.rfc-editor.org/rfc/rfc9457.html) | `agent-problem-json` | Advice | API or app | Errors as application/problem+json (RFC 9457) tell an agent what went wrong without parsing an HTML error page. |
+| [MCP server answers](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) | `agent-mcp-server` | Advice | API or app | A server card only says an MCP server exists; agents need it to answer the handshake and list its tools. |
 
 ### Commerce
 
@@ -125,4 +130,4 @@ Each team guide explains its checks with examples:
 
 ---
 
-See how your site scores on all 45: **[sagbot.app](https://sagbot.app/)**.
+See how your site scores on all 50: **[sagbot.app](https://sagbot.app/)**.
