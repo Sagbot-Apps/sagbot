@@ -181,8 +181,8 @@ file.
 
 | Tool | What it does |
 |---|---|
-| `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. |
-| `get_latest_scan` | Returns the newest stored scan of a domain without scanning. |
+| `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. `page: true` with a URL that has a path (`example.com/pricing`) scans that one page instead of the homepage; robots.txt, the sitemap, llms.txt and `/.well-known` still come from the site root, and a page scan has no report page. |
+| `get_latest_scan` | Returns the newest stored scan of a domain (with `page: true`, of that page) without scanning. |
 | `create_report` | Makes a white-label before/after report of a site for your client (scores before and after, checks fixed and broken, top fixes) with a fresh scan; $1.99, refunded if the scan fails. `dryRun: true` shows the period and price without charging. |
 | `find_ai_citations` | Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a domain or a keyword; up to 10 targets. $0.49 per lookup, the first one free, $0.24 back when nothing is found. Also lists the domains cited alongside, the brands named alongside and the brand's monthly AI search volume. |
 | `get_balance` | Returns your prepaid balance in USD and the top-up link. Free. |
@@ -191,8 +191,8 @@ file.
 
 SagBot scans the public site, so deploy your fixes (or use a public preview URL) before you rescan.
 Limits: 3 scan calls a minute per account, MCP and Scan API together (stored answers count too); a rescan of the same site within 2 minutes returns the stored
-result. MCP scans show up in your dashboard marked "via MCP". Revoke a connected app or a token any time in
-Account → Credentials.
+result (for a page scan, of the same page). MCP scans of a site show up in your dashboard marked "via MCP"; scans
+of a single page don't. Revoke a connected app or a token any time in Account → Credentials.
 
 Cost: scanning your own verified domains is free, with no cap. For other sites, the first 3 new scans a day are
 free (shared with the Scan API below); after that each new scan costs $0.06 from your prepaid balance. Stored
@@ -203,7 +203,8 @@ Tool parameters, output fields, limits and errors: [sagbot.app/docs/mcp](https:/
 ## Scan API
 
 The same scan over plain REST, for scripts and CI: `POST https://api.sagbot.app/v1/scan` returns both scores and
-every failed or partial check with its fix; `GET /v1/scans/latest` reads the newest stored scan for free. Use the
+every failed or partial check with its fix; `GET /v1/scans/latest` reads the newest stored scan for free. With `page`
+set to true (a body field or a query parameter), they scan or read one inner page instead of the homepage. Use the
 same personal API token as MCP. Your own verified domains are free; other sites get 3 free new scans a day (shared
 with MCP), then $0.06 each. Reference with curl examples: [sagbot.app/docs/scan-api](https://sagbot.app/docs/scan-api).
 
