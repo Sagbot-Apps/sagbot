@@ -430,7 +430,7 @@ What it fetches, hard limits, how redirects work and how free tools behave: **[b
 - AI crawler list, with each bot's documented user agents, IP lists and a dated changelog: [sagbot.app/ai-crawlers](https://sagbot.app/ai-crawlers) ([CSV](https://sagbot.app/ai-crawlers.csv))
 - AI readiness study, December 2026 edition (7,169 sites, CC BY 4.0): [sagbot.app/research/ai-readiness-2026](https://sagbot.app/research/ai-readiness-2026) ([CSV](https://sagbot.app/research/ai-readiness-2026.csv))
 - AI Overview citation study, December 2026 (210 US searches with a Google AI Overview, cited sites vs the rest of the top 10, CC BY 4.0): [sagbot.app/research/ai-overview-citations-2026](https://sagbot.app/research/ai-overview-citations-2026) ([CSV](https://sagbot.app/research/ai-overview-citations-2026.csv))
-- Improvements wall, before → after scores of sites rescanned on the current checks, updated every Monday: [sagbot.app/improvements](https://sagbot.app/improvements)
+- Improvements wall, before → after scores of sites rescanned on the current checks, updated every two days: [sagbot.app/improvements](https://sagbot.app/improvements)
 - Who it's for: [sagbot.app/for](https://sagbot.app/for)
 - Free tools: [sagbot.app/tools](https://sagbot.app/tools)
 - Pricing (free scans, pay as you go for paid features): [sagbot.app/pricing](https://sagbot.app/pricing)
