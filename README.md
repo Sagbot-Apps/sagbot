@@ -224,7 +224,8 @@ Vercel and production: [sagbot.app/ci](https://sagbot.app/ci).
 ## AI visibility API
 
 Ask AI answer engines a question and see whether your brand is mentioned and cited, at what position, next to
-which competitors, in what tone (positive, neutral or negative), and which URLs they cite: `POST https://api.sagbot.app/v1/check`, then poll
+which competitors, in what tone (positive, neutral or negative), which URLs they cite, and which other brands ChatGPT
+names that aren't on your competitor list: `POST https://api.sagbot.app/v1/check`, then poll
 `GET /v1/checks/{id}`. You pay per answer from your prepaid balance: $0.035 (ChatGPT, Google AI Overviews, Gemini,
 Google AI Mode, Perplexity) or $0.06 (Claude, ChatGPT API, Gemini API). Reference:
 [sagbot.app/docs/visibility-api](https://sagbot.app/docs/visibility-api); OpenAPI:
@@ -289,15 +290,17 @@ and site. When your balance drops below $5.00, or the amount you set in Billing 
 
 **Try AI visibility once for $1.** No balance needed: on [sagbot.app/ai-visibility](https://sagbot.app/ai-visibility)
 (or Dashboard → AI visibility) enter your brand, domain, country, language and one question, pay $1 by card, and get answers from five engines
-(ChatGPT, Google AI Overviews, Gemini, Google AI Mode, Perplexity). Engines that fail get one free re-run; if
+(ChatGPT, Google AI Overviews, Gemini, Google AI Mode, Perplexity), with the other brands ChatGPT named next to
+yours; in the dashboard one click adds any of them to your competitors. Engines that fail get one free re-run; if
 nothing comes back even then, $1 goes to your balance. The brand and question stay in your dashboard, so after a
 top-up you can run them again on all engines or on a schedule.
 
 **Full AI visibility report, $59.99 once.** No balance needed: on [ai.sagbot.app](https://ai.sagbot.app/) enter
 your website and get a free draft of up to 20 questions buyers ask AI about your market, with your competitors. The
-free preview also asks ChatGPT the top 5 questions and shows how many answers named you and who was named instead. Edit
-the list, pay $59.99 by card, and the report shows how often ChatGPT, Google AI Overviews, Google AI Mode, Gemini and
-Perplexity name you and each competitor (every question asked twice), the pages ChatGPT and Google AI Overviews
+free preview also asks ChatGPT the top 5 questions and shows how many answers named you and which brands, listed or
+not, were named instead. Edit the list, pay $59.99 by card, and the report shows how often ChatGPT, Google AI Overviews,
+Google AI Mode, Gemini and Perplexity name you and each competitor (every question asked twice), the other brands
+ChatGPT names that you didn't list, the pages ChatGPT and Google AI Overviews
 cite, a check of your site and an action plan. The report is in English.
 
 **Agency reports.** Set your brand (name, logo, colour, contact) under Dashboard → Reports, then generate a report on any site from the dashboard, `POST https://api.sagbot.app/v1/reports` or the MCP tool `create_report`. Each report is a web page under your brand with no SagBot name on it, prints to PDF and never changes after it is made. Weekly or monthly schedules continue each report where the last one ended. What a report shows, prices and a live sample: [sagbot.app/agency-reports](https://sagbot.app/agency-reports). API reference: [sagbot.app/docs/scan-api#reports](https://sagbot.app/docs/scan-api#reports).
