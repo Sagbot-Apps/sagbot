@@ -149,6 +149,9 @@ claude mcp add --transport http --scope user sagbot https://mcp.sagbot.app/mcp
 Claude.ai and Claude Desktop: Customize → Connectors → Add custom connector, paste the URL, Sign in now.
 ChatGPT: Plugins → Add custom MCP server, Server URL, authentication OAuth.
 
+`https://mcp.sagbot.app/mcp/claude` is the same server, with the same sign-in and tokens, but without
+`find_ai_citations`, for the Claude connectors directory. Use `/mcp` to get every tool.
+
 Clients with a config file take the URL alone:
 
 | Client | File | Entry |
