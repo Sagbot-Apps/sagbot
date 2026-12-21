@@ -184,8 +184,8 @@ file.
 
 | Tool | What it does |
 |---|---|
-| `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. `page: true` with a URL that has a path (`example.com/pricing`) scans that one page instead of the homepage; robots.txt, the sitemap, llms.txt and `/.well-known` still come from the site root, and a page scan has no report page. |
-| `get_latest_scan` | Returns the newest stored scan of a domain (with `page: true`, of that page) without scanning. |
+| `scan_site` | Scans a domain (`siteType`: `content`, `app` or `shop`; `rescan: true` for a fresh scan) and returns both scores plus every failed or partial check with its fix. `private: true` runs a private scan ($0.085, always fresh, seen only by your account and SagBot admins, never public). `page: true` with a URL that has a path (`example.com/pricing`) scans that one page instead of the homepage; robots.txt, the sitemap, llms.txt and `/.well-known` still come from the site root, and a page scan has no report page. |
+| `get_latest_scan` | Returns the newest stored scan of a domain (with `page: true`, of that page; with `private: true`, your account's newest private scan) without scanning. |
 | `create_report` | Makes a white-label before/after report of a site for your client (scores before and after, checks fixed and broken, top fixes) with a fresh scan; $1.99, refunded if the scan fails. `dryRun: true` shows the period and price without charging. |
 | `find_ai_citations` | Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a domain or a keyword; up to 10 targets. $0.49 per lookup, the first one free, $0.24 back when nothing is found. Also lists the domains cited alongside, the brands named alongside and the brand's monthly AI search volume. |
 | `get_balance` | Returns your prepaid balance in USD and the top-up link. Free. |
@@ -193,7 +193,7 @@ file.
 | `check_ai_answer` | Checks an AI answer you already have (pasted from ChatGPT, Perplexity, Gemini…) for a brand: mentioned or not, its position among the competitors you list, which cited sources are on its domain, and snippets. Plain text matching, no AI call. Free. |
 
 SagBot scans the public site, so deploy your fixes (or use a public preview URL) before you rescan.
-Limits: 3 scan calls a minute per account, MCP and Scan API together (stored answers count too); a rescan of the same site within 2 minutes returns the stored
+Limits: 3 scan calls a minute per account, MCP and Scan API together (stored answers count too; the Scan API's High tier raises its own limit to 30 and leaves MCP at 3); a rescan of the same site within 2 minutes returns the stored
 result (for a page scan, of the same page). MCP scans of a site show up in your dashboard marked "via MCP"; scans
 of a single page don't. Revoke a connected app or a token any time in Account → Credentials.
 
@@ -209,7 +209,7 @@ The same scan over plain REST, for scripts and CI: `POST https://api.sagbot.app/
 every failed or partial check with its fix; `GET /v1/scans/latest` reads the newest stored scan for free. With `page`
 set to true (a body field or a query parameter), they scan or read one inner page instead of the homepage. Use the
 same personal API token as MCP. Your own verified domains are free; other sites get 3 free new scans a day (shared
-with MCP), then $0.06 each. Reference with curl examples: [sagbot.app/docs/scan-api](https://sagbot.app/docs/scan-api).
+with MCP), then $0.06 each. `"private": true` runs a fresh scan seen only by your account and SagBot admins, $0.085, never public; the High rate limit tier (30 scans a minute, $0.035 more per new scan) is switched on [My credentials](https://sagbot.app/account/credentials). Reference with curl examples: [sagbot.app/docs/scan-api](https://sagbot.app/docs/scan-api).
 
 In GitHub CI, the [SagBot AI-readiness scan](https://github.com/marketplace/actions/sagbot-ai-readiness-scan) action
 runs it for you: it fails the job when a check that passed before now fails, a score drops under your floor or a
@@ -286,6 +286,8 @@ What the same AI visibility job costs with monthly plans, and where a plan is ch
 | AI citations lookup: where ChatGPT and Google AI Overviews link to a site or page, on the [AI citation checker](https://sagbot.app/tools/ai-citation-checker), the AI visibility dashboard, the API or MCP | $0.49 per lookup (first one per account free; $0.25 when nothing is found) |
 | "Ask about this scan" on any scan report (signed in): a question about a check or the whole scan, answered from that scan's results | $0.02 per question (first one per account free; refunded when no answer comes back) |
 | New scan of a site that isn't your verified domain, via the [Scan API](#scan-api) or MCP, after 3 free a day (shared by both; your verified domains are always free) | $0.06 per scan |
+| Private scan via the [Scan API](#scan-api) or MCP (`"private": true`): always fresh and paid, no free slot, seen only by your account and SagBot admins | $0.085 per scan |
+| High rate limit tier for Scan API scans (30 a minute instead of 3), added to every new scan | +$0.035 per scan |
 | [White-label badge](#add-a-score-badge-to-your-site) | $1 per site a month |
 | [Agency report](https://sagbot.app/agency-reports): a white-label, frozen report on any site for your client (scores before and after, fixed and broken checks, top fixes, AI visibility), fresh scan included | $1.99 per report |
 
