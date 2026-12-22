@@ -215,8 +215,9 @@ with MCP), then $0.06 each. `"private": true` runs a fresh scan seen only by you
 In GitHub CI, the [SagBot AI-readiness scan](https://github.com/marketplace/actions/sagbot-ai-readiness-scan) action
 runs it for you: it fails the job when a check that passed before now fails, a score drops under your floor or a
 check you require fails, and posts the scores and what changed to the pull request. In GitLab, CircleCI, Buildkite
-or any other CI, the same scan and gates run as `npx @sagbot_apps/scan@1.1.0 example.com --min-agent-ready 60`
-(Node 22+, token in `SAGBOT_TOKEN`). Setup for Cloudflare Pages, Vercel, GitLab and production:
+or any other CI, the same scan and gates run as `npx @sagbot_apps/scan@1.2.0 example.com --min-agent-ready 60`
+(Node 22+, token in `SAGBOT_TOKEN`). For client previews, `private: true` (`--private true` with `npx`) runs a private
+scan: $0.085, no public report page. Setup for Cloudflare Pages, Vercel, GitLab and production:
 [sagbot.app/ci](https://sagbot.app/ci).
 
 ```yaml
