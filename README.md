@@ -301,8 +301,9 @@ and site. When your balance drops below $5.00, or the amount you set in Billing 
 (or Dashboard → AI visibility) enter your brand, domain, country, language and one question, pay $1 by card, and get answers from five engines
 (ChatGPT, Google AI Overviews, Gemini, Google AI Mode, Perplexity), with the other brands ChatGPT named next to
 yours; in the dashboard one click adds any of them to your competitors. Engines that fail get one free re-run; if
-nothing comes back even then, $1 goes to your balance. The brand and question stay in your dashboard, so after a
-top-up you can run them again on all engines or on a schedule.
+nothing comes back even then, $1 goes to your balance. The brand and question stay in your dashboard, and
+one click under the result repeats the check every week on the same five engines ($0.175 a week, from your balance;
+top up first if it's empty). You can also run them again on all engines or on another schedule.
 
 **Full AI visibility report, $59.99 once.** No balance needed: on [ai.sagbot.app](https://ai.sagbot.app/) enter
 your website and get a free draft of up to 20 questions buyers ask AI about your market, with your competitors. The
