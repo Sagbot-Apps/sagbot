@@ -254,6 +254,7 @@ Need one answer instead of a full scan? Each [free tool](https://sagbot.app/tool
 
 | Tool | What it answers |
 |---|---|
+| [GEO audit](https://sagbot.app/tools/geo-audit) | Can AI search reach, read and cite this site? 14 checks, an Answer-ready score and a fix for each one that fails. |
 | [AI prompt research](https://sagbot.app/tools/ai-prompt-finder) | Which questions are people likely to ask AI about this site's field? Signed in, check the first 5 in ChatGPT for free and see which brands it names and which pages it got its answers from, then check whether one of your pages covers a question. |
 | [llms.txt checker](https://sagbot.app/tools/llms-txt-checker) | Does this site serve a well-formed `llms.txt` file? |
 | [llms.txt generator](https://sagbot.app/tools/llms-txt-generator) | Draft an `llms.txt` from up to 50 of this site's pages, edit it, then copy or download it. |
