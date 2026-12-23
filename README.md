@@ -168,7 +168,7 @@ Clients with a config file take the URL alone:
 | OpenCode | none, a command | `opencode mcp add sagbot --global --url https://mcp.sagbot.app/mcp`, then `opencode mcp auth sagbot` |
 | Grok Build | none, a command | `grok mcp add --transport http sagbot https://mcp.sagbot.app/mcp`, then `/mcps` → `i` |
 
-Connected apps are listed in [Account → Credentials](https://sagbot.app/account/credentials), where you can revoke
+Connected apps are listed in [API and access](https://sagbot.app/account/credentials), where you can revoke
 each one.
 
 For CI, scripts or a client that only sends a header, use a personal API token from the same page (it's shown
@@ -196,7 +196,7 @@ file.
 SagBot scans the public site, so deploy your fixes (or use a public preview URL) before you rescan.
 Limits: 3 scan calls a minute per account, MCP and Scan API together (stored answers count too; the Scan API's High tier raises its own limit to 30 and leaves MCP at 3); a rescan of the same site within 2 minutes returns the stored
 result (for a page scan, of the same page). MCP scans of a site show up in your dashboard marked "via MCP"; scans
-of a single page don't. Revoke a connected app or a token any time in Account → Credentials.
+of a single page don't. Revoke a connected app or a token any time in API and access.
 
 Cost: scanning your own verified domains is free, with no cap. For other sites, the first 3 new scans a day are
 free (shared with the Scan API below); after that each new scan costs $0.06 from your prepaid balance. Stored
@@ -294,12 +294,12 @@ What the same AI visibility job costs with monthly plans, and where a plan is ch
 | [White-label badge](#add-a-score-badge-to-your-site) | $1 per site a month |
 | [Agency report](https://sagbot.app/agency-reports): a white-label, frozen report on any site for your client (scores before and after, fixed and broken checks, top fixes, AI visibility), fresh scan included | $1.99 per report |
 
-**Top up** at [Account → Billing](https://sagbot.app/account/billing): $10, $25 or $50. $10 buys 100 re-scans or
-about 285 AI answers. Billing shows your balance, how many days it lasts at your usage, and spend per day, feature
-and site. When your balance drops below $5.00, or the amount you set in Billing ($1–$1,000), we email you once until your next top-up. `GET https://api.sagbot.app/v1/balance` (or the MCP tool `get_balance`) reads it for free; a call refused for a low balance returns HTTP 402 with the top-up link. Failed AI engine runs go back to your balance.
+**Top up** at [Balance](https://sagbot.app/account/billing): $10, $25 or $50. $10 buys 100 re-scans or
+about 285 AI answers. The Balance page shows what you have left, how many days it lasts at your usage, and spend per day, feature
+and site. When your balance drops below $5.00, or the amount you set there ($1–$1,000), we email you once until your next top-up. `GET https://api.sagbot.app/v1/balance` (or the MCP tool `get_balance`) reads it for free; a call refused for a low balance returns HTTP 402 with the top-up link. Failed AI engine runs go back to your balance.
 
 **Try AI visibility once for $1.** No balance needed: on [sagbot.app/ai-visibility](https://sagbot.app/ai-visibility)
-(or Dashboard → AI visibility) enter your brand, domain, country, language and one question, pay $1 by card, and get answers from five engines
+(or AI visibility in the dashboard) enter your brand, domain, country, language and one question, pay $1 by card, and get answers from five engines
 (ChatGPT, Google AI Overviews, Gemini, Google AI Mode, Perplexity), with the other brands ChatGPT named next to
 yours; in the dashboard one click adds any of them to your competitors. Engines that fail get one free re-run; if
 nothing comes back even then, $1 goes to your balance. The brand and question stay in your dashboard, and
@@ -314,7 +314,7 @@ Google AI Mode, Gemini and Perplexity name you and each competitor (every questi
 ChatGPT names that you didn't list, the pages ChatGPT and Google AI Overviews
 cite, a check of your site and an action plan. The report is in English.
 
-**Agency reports.** Set your brand (name, logo, colour, contact) under Dashboard → Reports, then generate a report on any site from the dashboard, `POST https://api.sagbot.app/v1/reports` or the MCP tool `create_report`. Each report is a web page under your brand with no SagBot name on it, prints to PDF and never changes after it is made. Weekly or monthly schedules continue each report where the last one ended. What a report shows, prices and a live sample: [sagbot.app/agency-reports](https://sagbot.app/agency-reports). API reference: [sagbot.app/docs/scan-api#reports](https://sagbot.app/docs/scan-api#reports).
+**Agency reports.** Set your brand (name, logo, colour, contact) under Reports in the dashboard, then generate a report on any site from the dashboard, `POST https://api.sagbot.app/v1/reports` or the MCP tool `create_report`. Each report is a web page under your brand with no SagBot name on it, prints to PDF and never changes after it is made. Weekly or monthly schedules continue each report where the last one ended. What a report shows, prices and a live sample: [sagbot.app/agency-reports](https://sagbot.app/agency-reports). API reference: [sagbot.app/docs/scan-api#reports](https://sagbot.app/docs/scan-api#reports).
 
 **Agencies and teams.** Running SagBot on many sites or for clients? Write to
 [sales@sagbot.app](mailto:sales@sagbot.app) for a volume discount on large top-ups, payment by invoice, help with
