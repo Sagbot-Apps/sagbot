@@ -292,7 +292,7 @@ What the same AI visibility job costs with monthly plans, and where a plan is ch
 | Private scan via the [Scan API](#scan-api) or MCP (`"private": true`): always fresh and paid, no free slot, seen only by your account and SagBot admins | $0.085 per scan |
 | High rate limit tier for Scan API scans (30 a minute instead of 3), added to every new scan | +$0.035 per scan |
 | [White-label badge](#add-a-score-badge-to-your-site) | $1 per site a month |
-| [Agency report](https://sagbot.app/agency-reports): a white-label, frozen report on any site for your client (scores before and after, fixed and broken checks, top fixes, AI visibility), fresh scan included | $1.99 per report |
+| [Site report](https://sagbot.app/agency-reports) for agencies: a white-label, frozen report on any site for your client (scores before and after, fixed and broken checks, top fixes, AI visibility), fresh scan included | $1.99 per report |
 
 **Top up** at [Balance](https://sagbot.app/account/billing): $10, $25 or $50. $10 buys 100 re-scans or
 about 285 AI answers. The Balance page shows what you have left, how many days it lasts at your usage, and spend per day, feature
@@ -314,7 +314,7 @@ Google AI Mode, Gemini and Perplexity name you and each competitor (every questi
 ChatGPT names that you didn't list, the pages ChatGPT and Google AI Overviews
 cite, a check of your site and an action plan. The report is in English.
 
-**Agency reports.** Set your brand (name, logo, colour, contact) under Reports in the dashboard, then generate a report on any site from the dashboard, `POST https://api.sagbot.app/v1/reports` or the MCP tool `create_report`. Each report is a web page under your brand with no SagBot name on it, prints to PDF and never changes after it is made. Weekly or monthly schedules continue each report where the last one ended. What a report shows, prices and a live sample: [sagbot.app/agency-reports](https://sagbot.app/agency-reports). API reference: [sagbot.app/docs/scan-api#reports](https://sagbot.app/docs/scan-api#reports).
+**Site reports for agencies.** Set your agency's name, logo, colour and contact under Reports in the dashboard, then generate a report on any site from the dashboard, `POST https://api.sagbot.app/v1/reports` or the MCP tool `create_report`. Each report is a web page under your brand with no SagBot name on it, prints to PDF and never changes after it is made. Weekly or monthly schedules continue each report where the last one ended. What a report shows, prices and a live sample: [sagbot.app/agency-reports](https://sagbot.app/agency-reports). API reference: [sagbot.app/docs/scan-api#reports](https://sagbot.app/docs/scan-api#reports).
 
 **Agencies and teams.** Running SagBot on many sites or for clients? Write to
 [sales@sagbot.app](mailto:sales@sagbot.app) for a volume discount on large top-ups, payment by invoice, help with
