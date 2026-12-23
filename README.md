@@ -447,6 +447,7 @@ What it fetches, hard limits, how redirects work and how free tools behave: **[b
 - Improvements wall, before → after scores of sites rescanned on the current checks, updated every two days: [sagbot.app/improvements](https://sagbot.app/improvements)
 - Who it's for: [sagbot.app/for](https://sagbot.app/for)
 - Free tools: [sagbot.app/tools](https://sagbot.app/tools)
+- How to use the account, step by step with screenshots, in 8 languages: [sagbot.app/help](https://sagbot.app/help)
 - Pricing (free scans, pay as you go for paid features): [sagbot.app/pricing](https://sagbot.app/pricing)
 - AI visibility without a subscription, compared with monthly plans: [sagbot.app/compare](https://sagbot.app/compare)
 - API and MCP docs (English): [sagbot.app/docs](https://sagbot.app/docs) · OpenAPI: [api.sagbot.app/openapi.yaml](https://api.sagbot.app/openapi.yaml)
