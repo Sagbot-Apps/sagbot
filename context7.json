@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SagBot",
+  "description": "REST API and MCP server that scan a website for AI readiness (Agent-ready and Answer-ready scores, with a fix for every failed check), check whether AI answer engines mention and cite a brand, find the AI answers that cite a page, and make white-label site reports.",
+  "folders": ["docs"],
+  "excludeFiles": ["README.md"],
+  "rules": [
+    "If POST /v1/scan times out, read GET /v1/scans/latest instead of posting again: the scan still finishes, and a second POST can be charged.",
+    "Use dry_run: true to get the price of POST /v1/check, POST /v1/mentions or POST /v1/reports without a charge.",
+    "Set an Idempotency-Key header on POST /v1/check and POST /v1/mentions, so a retry with the same key is never charged twice.",
+    "Site scans are public by default. Use private: true when the result must be visible only to the account that ran it.",
+    "REST fields are snake_case (site_type, dry_run). MCP tool arguments are camelCase (siteType, dryRun), except the fields inside find_ai_citations targets."
+  ]
+}
