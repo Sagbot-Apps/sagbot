@@ -66,8 +66,8 @@ A `robots.txt` that opts SagBot out (see below) limits both to a single `robots.
 
 ## What do the free tools do?
 
-[Free tools](https://sagbot.app/tools) that check your site's own files (`llms.txt`, AI bots, Schema) run
-a normal scan. Other tools read your `robots.txt` first. If it opts SagBot out, the tool stops and doesn't
+[Free tools](https://sagbot.app/tools) that check your site's own files (`llms.txt`, AI bots, Schema, WebMCP,
+OpenAPI, Markdown for agents, HTTP cache) run a normal scan. Other tools read your `robots.txt` first. If it opts SagBot out, the tool stops and doesn't
 send your domain anywhere. Otherwise it asks an outside service. Some of those services test your site
 from their own servers, so those visits come from them, not from SagBot.
 
@@ -88,9 +88,15 @@ sitemap (or, without one, the links on your homepage) and then the `<head>` of u
 host (and its `www.` twin), 6 at a time, skipping paths your `robots.txt` blocks for SagBot. It never reads a
 page body or other subdomains. The draft is kept for an hour, so repeat requests don't fetch your site again.
 
+The [MCP server tester](https://sagbot.app/tools/mcp-server-tester) asks the server itself. Someone enters a
+server's address or a domain; for a domain, SagBot reads its homepage and server card files, and a card can name a
+server on another host. Before the first request to a host it reads that host's `robots.txt`, and an opted-out host is
+not asked. Then it sends the MCP handshake and `tools/list`: at most three POSTs to an address and five in a test,
+over https only, never a tool call. The result is not stored.
+
 ## What are the hard limits?
 
-- GET and HEAD requests, plus at most three POSTs to the MCP server your server card names: the handshake (`initialize` and `notifications/initialized`, or `server/discover`) and `tools/list`, never a tool call
+- GET and HEAD requests, plus the MCP handshake (`initialize` and `notifications/initialized`, or `server/discover`) and `tools/list` as POSTs, never a tool call: at most three in a scan, to the MCP server your server card names, and at most five in the MCP server tester
 - Gives up on a request after 8 seconds
 - Stops reading a response after 2 MB (Open Graph preview images: counted up to 8 MB, at most 2 MB kept)
 - Public hostnames only: no IP addresses, private networks or custom ports

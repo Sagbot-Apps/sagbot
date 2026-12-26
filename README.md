@@ -264,6 +264,11 @@ Need one answer instead of a full scan? Each [free tool](https://sagbot.app/tool
 | [Schema checker](https://sagbot.app/tools/schema-checker) | Is the JSON-LD on this homepage valid? |
 | [Schema markup generator](https://sagbot.app/tools/schema-markup-generator) | Build JSON-LD for Organization, LocalBusiness, Product, Article, FAQPage and more, prefilled from a page's own markup, then copy it. |
 | [AI-citable chart generator](https://sagbot.app/tools/ai-citable-chart-generator) | Turn CSV or spreadsheet cells into one HTML snippet AI answers can quote: the finding as a title and a summary, an SVG chart, the numbers as a table and Dataset JSON-LD. Runs in the browser; SVG and PNG downloads for social posts. |
+| [MCP server tester](https://sagbot.app/tools/mcp-server-tester) | Does this MCP server answer, does it ask for sign-in, and which tools does it list? Takes a server's address or a domain. |
+| [WebMCP checker](https://sagbot.app/tools/webmcp-checker) | Does this homepage declare WebMCP tools for AI agents in the browser? |
+| [OpenAPI checker](https://sagbot.app/tools/openapi-checker) | Can an AI agent find this site's OpenAPI description, API catalog and JSON errors? |
+| [Markdown for agents checker](https://sagbot.app/tools/markdown-for-agents-checker) | Does this homepage answer in Markdown when an AI agent asks for it? |
+| [HTTP cache checker](https://sagbot.app/tools/http-cache-checker) | Does this homepage send `Cache-Control` and an `ETag`, and answer 304 when nothing changed? |
 | [JSON-LD visualizer](https://sagbot.app/tools/json-ld-visualizer) | Which entities does this page's JSON-LD describe, how do they link, and roughly how may search show them? |
 | [Open Page Rank checker](https://sagbot.app/tools/open-page-rank-checker) | What is this domain's Open Page Rank score? |
 | [SSL checker](https://sagbot.app/tools/ssl-checker) | What SSL/TLS grade does this site get? |
