@@ -11,8 +11,9 @@
 
 **[SagBot](https://sagbot.app/) is a free AI-readiness checker.** Enter a domain and it runs 50 checks,
 then gives two scores out of 100: **Agent-ready** (can AI bots and agents reach and use the site) and
-**Answer-ready** (will AI answer engines such as ChatGPT, Perplexity and Gemini cite it). Every failing
-check comes with a fix written for coding agents: paste it into Claude Code, Cursor, Copilot or Codex.
+**Answer-ready** (is the text easy for AI to quote). The scores don't predict whether ChatGPT or Gemini
+will cite you. Every failing check comes with a fix written for coding agents: paste it into Claude Code,
+Cursor, Copilot or Codex.
 
 No install. About 20 seconds per scan. 3 free scans a day without an account; a free account gives you more.
 

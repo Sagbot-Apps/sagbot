@@ -20,7 +20,7 @@ structured data says who you are, whether your pages answer questions in quotabl
 are properties of your site, so you can check them today and fix them this week.
 
 This is what SagBot checks. **Agent-ready** measures whether bots and agents can reach and use your
-site; **Answer-ready** measures whether answer engines are likely to cite it, split into SEO, GEO
+site; **Answer-ready** measures whether its text is easy for AI to quote, split into SEO, GEO
 and AEO.
 
 | You can fix | You can only track |
