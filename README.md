@@ -285,6 +285,7 @@ Need one answer instead of a full scan? Each [free tool](https://sagbot.app/tool
 Scans and free tools stay free. Paid features are pay as you go: top up a prepaid USD balance and pay only for
 what runs. No subscription, and the balance doesn't expire. Full details: [sagbot.app/pricing](https://sagbot.app/pricing).
 What the same AI visibility job costs with monthly plans, and where a plan is cheaper: [sagbot.app/compare](https://sagbot.app/compare).
+It links a page of alternatives, with prices, for nine other AI visibility tools.
 
 | What | Price |
 |---|---|
