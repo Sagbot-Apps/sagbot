@@ -383,8 +383,8 @@ you go from a prepaid balance, with no subscription: see [Pricing](#pricing).
 
 Yes, if you own the site. Sign in, add the `sagbot-verification=…` TXT record SagBot gives you to your
 domain's DNS, and hide the site from your dashboard. Visitors then see "The result is hidden by the
-owner": no scores on the page, its Markdown version or the share card, the badge shows `hidden`, and
-the page leaves Google. Only you and SagBot admins see the full result, on the site, in the Scan API and in
+owner": no scores on the page, its Markdown version or the share card, and the badge shows `hidden`.
+Only you and SagBot admins see the full result, on the site, in the Scan API and in
 MCP; anyone else's scan of the site is refused (`site_hidden`) and isn't charged. Make it public again at
 any time. SagBot can also hide a site itself, for example for illegal content or a legal request: the
 grounds and how to appeal are in the [Terms](https://sagbot.app/terms#hiding).
@@ -411,9 +411,9 @@ a finished result is reused for an hour.
 
 ### Can a SagBot report appear in Google?
 
-Yes. Reports are public, and the English page of a domain with two or more complete scans can be
-indexed. To remove it, add the opt-out rule below to your `robots.txt`, then scan your site once. SagBot
-doesn't crawl, so the rule takes effect at that scan.
+No. Reports are public at their link, but every report page is `noindex`: it asks search engines not to
+list it. To take a report down, add the opt-out rule below to your `robots.txt`, then scan your site once.
+SagBot doesn't crawl, so the rule takes effect at that scan.
 
 ### How do I apply the fixes?
 
@@ -437,7 +437,7 @@ Disallow: /
 ```
 
 The opt-out takes effect the next time someone scans your site, so run one scan after adding it: the
-report then leaves Google and your badge shows `not scanned`.
+opt-out message then replaces the report and your badge shows `not scanned`.
 
 A site-wide `User-agent: *` / `Disallow: /` keeps SagBot out too. Requests are signed with Web Bot Auth;
 the public key is at `https://sagbot.app/.well-known/http-message-signatures-directory`.
