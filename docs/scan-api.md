@@ -259,6 +259,8 @@ curl -X POST https://api.sagbot.app/v1/reports \
   -d '{ "domain": "client.com", "locale": "en", "note": "Robots.txt is next." }'
 ```
 
+Send an `Idempotency-Key` header (1 to 64 characters, your own id for this report) to retry safely: a repeat with the same key returns the same report and is never charged twice. While the first request still runs, the repeat gets `409` `in_progress`. If the report failed and was refunded, retry with a new key.
+
 The report runs a fresh scan of the site and compares it with the newest complete scan from the start of the period (else the earliest one inside it). With neither, it is a `baseline` report: today's state, with no changes to compare. Check first with `dry_run`. A `201` returns the report, with `X-Cost-USD` and `X-Balance-USD`:
 
 ```http
@@ -330,6 +332,7 @@ One of your reports, plus `snapshot`: everything the page shows (scores, fixed a
 | 403 | `site_opted_out` | The site opted out of SagBot. Refunded |
 | 404 | `not_found` | `GET /v1/reports/:id`: no such report of yours |
 | 409 | `brand_required` | No agency brand yet |
+| 409 | `in_progress` | A report with the same `Idempotency-Key` is still being made; retry in a minute |
 | 422 | `scan_failed` | The fresh scan didn't complete (no DNS, timeout, server error). Refunded |
 | 429 | `rate_limited` | More than 10 reports a minute on your account |
 

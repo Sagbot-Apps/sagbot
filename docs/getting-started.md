@@ -102,7 +102,7 @@ The MCP server reports errors the MCP way: a tool result with `isError: true` an
 
 A scan finishes its requests within 20 seconds; give the request a timeout of at least 90 seconds to leave headroom. A second `POST` while the first scan is still running starts another scan, which can be charged again.
 
-`POST /v1/check` takes an `Idempotency-Key` header: a retry with the same key returns the same check and is never charged twice. See [Create a check](https://sagbot.app/docs/visibility-api#check).
+`POST /v1/check` takes an `Idempotency-Key` header: a retry with the same key returns the same check and is never charged twice. See [Create a check](https://sagbot.app/docs/visibility-api#check). `POST /v1/mentions` and `POST /v1/reports` take the same header.
 
 ## OpenAPI
 

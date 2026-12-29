@@ -62,6 +62,7 @@ Makes a site report: a before/after page about a site for your client, under you
 | `periodFrom` | string | Start of the period, an ISO date such as `2026-10-01`. Default the end of your previous report of the site, else 30 days ago |
 | `note` | string | A note for your client, up to 1,000 characters |
 | `dryRun` | boolean | `true` shows the kind (`delta` or `baseline`), period and price without charging. Default `false` |
+| `idempotencyKey` | string | Your own id for this report, 1 to 64 characters. If the call times out, call again with the same id: you get the same report and pay once |
 
 It answers with the report's kind, period, cost, balance and URL as text, and in `structuredContent` the `id`, `url`, `kind`, `host`, `periodFrom`, `periodTo`, `costMicros` and `balanceMicros`.
 
@@ -74,6 +75,7 @@ Finds the ChatGPT and Google AI Overviews answers that cite or mention a page, a
 | `targets` | object\[\], required | 1 to 10 targets, each with exactly one of `url`, `domain` or `keyword`, plus `include_subpaths` (url), `include_subdomains` (domain) and `exclude`, as in `POST /v1/mentions` |
 | `country` | string | Two-letter country code, default `US` |
 | `language` | string | Two-letter language code, not case-sensitive, default `en` |
+| `idempotency_key` | string | Your own id for this lookup, 1 to 64 characters. If the call times out, call again with the same id: you get the same lookup and pay once |
 
 It answers with a summary line (answers found per platform, and what was charged or refunded), then the 20 most-asked answers as `n. [platform] question` with the answer cut to 300 characters, the top 5 domains cited and brands named alongside them and the brand's AI searches a month (the response's `insights`), and the link to the full list: `GET https://api.sagbot.app/v1/mentions/{id}`. `structuredContent` holds the `id`, `counts`, those 20 `mentions` and `insights`, with the fields of the REST response.
 
