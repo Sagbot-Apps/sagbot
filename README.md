@@ -1,4 +1,4 @@
-# SagBot: free AI-readiness checker for websites
+# SagBot: AI visibility tool and free AI-readiness checker
 
 [![Enter your domain at sagbot.app and scan it](assets/scan-input.svg)](https://sagbot.app/#scan)
 
@@ -9,8 +9,11 @@
 [![SSL Labs grade for sagbot.app: A+](https://img.shields.io/badge/SSL%20Labs-A%2B-brightgreen)](https://www.ssllabs.com/ssltest/analyze.html?d=sagbot.app&latest)
 [![PageSpeed Insights performance for sagbot.app, desktop: 99](https://img.shields.io/badge/PageSpeed%20Insights-99-brightgreen)](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fsagbot.app%2F&form_factor=desktop)
 
-**[SagBot](https://sagbot.app/) is a free AI-readiness checker.** Enter a domain and it runs 50 checks,
-then gives two scores out of 100: **Agent-ready** (can AI bots and agents reach and use the site) and
+**[SagBot](https://sagbot.app/) shows whether ChatGPT, Gemini, Perplexity, Google AI Overviews and AI Mode name your
+brand, and what to fix on your site so AI can read and quote it.** Ask ChatGPT 5 of your buyers' questions free, without an
+account, put one question to all five for $1, or track your questions every week from $0.035 an answer, with no subscription.
+
+The site part is a free AI-readiness scan. Enter a domain and it runs 50 checks, then gives two scores out of 100: **Agent-ready** (can AI bots and agents reach and use the site) and
 **Answer-ready** (is the text easy for AI to quote). The scores don't predict whether ChatGPT or Gemini
 will cite you. Every failing check comes with a fix written for coding agents: paste it into Claude Code,
 Cursor, Copilot or Codex.
@@ -313,13 +316,14 @@ nothing comes back even then, $1 goes to your balance. The brand and question st
 one click under the result repeats the check every week on the same five engines ($0.175 a week, from your balance;
 top up first if it's empty). You can also run them again on all engines or on another schedule.
 
-**Full AI visibility report, $59.99 once.** No balance needed: on [ai.sagbot.app](https://ai.sagbot.app/) enter
+**Full AI visibility report for the US market, $39.99 once until January 31, 2027, then $59.99.** No balance needed: on [ai.sagbot.app](https://ai.sagbot.app/) enter
 your website and get a free draft of up to 20 questions buyers ask AI about your market, with your competitors. The
 free preview also asks ChatGPT the top 5 questions and shows how many answers named you and which brands, listed or
-not, were named instead. Edit the list, pay $59.99 by card, and the report shows how often ChatGPT, Google AI Overviews,
+not, were named instead. Edit the list, pay by card, and the report shows how often ChatGPT, Google AI Overviews,
 Google AI Mode, Gemini and Perplexity name you and each competitor (every question asked twice), the other brands
 ChatGPT names that you didn't list, the pages ChatGPT and Google AI Overviews
-cite, a check of your site and an action plan. The report is in English.
+cite, a check of your site and an action plan. The report is in English and asks from the United States; for another country, or in any of the
+site's 8 languages, order it on your brand's page in the dashboard.
 
 **Site reports for agencies.** Set your agency's name, logo, colour and contact under Reports in the dashboard, then generate a report on any site from the dashboard, `POST https://api.sagbot.app/v1/reports` or the MCP tool `create_report`. Each report is a web page under your brand with no SagBot name on it, prints to PDF and never changes after it is made. Weekly or monthly schedules continue each report where the last one ended. What a report shows, prices and a live sample: [sagbot.app/agency-reports](https://sagbot.app/agency-reports). API reference: [sagbot.app/docs/scan-api#reports](https://sagbot.app/docs/scan-api#reports).
 
