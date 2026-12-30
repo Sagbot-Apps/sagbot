@@ -98,11 +98,11 @@ The MCP server reports errors the MCP way: a tool result with `isError: true` an
 
 ## Timeouts and retries
 
-`POST /v1/scan` has no idempotency key. If it times out, don't post again: the scan still finishes and is stored. Read it with `GET /v1/scans/latest`, which is free.
+Send an `Idempotency-Key` header with every paid `POST`: `/v1/scan`, `/v1/check`, `/v1/mentions` and `/v1/reports`. A retry with the same key returns the same result and is never charged twice.
 
-A scan finishes its requests within 20 seconds; give the request a timeout of at least 90 seconds to leave headroom. A second `POST` while the first scan is still running starts another scan, which can be charged again.
+A scan finishes its requests within 20 seconds; give the request a timeout of at least 90 seconds to leave headroom. Without a key, don't post a scan again after a timeout: a second `POST` can start another scan and be charged again. The first one still finishes and is stored. Read it with `GET /v1/scans/latest`, which is free.
 
-`POST /v1/check` takes an `Idempotency-Key` header: a retry with the same key returns the same check and is never charged twice. See [Create a check](https://sagbot.app/docs/visibility-api#check). `POST /v1/mentions` and `POST /v1/reports` take the same header.
+How the key works for each call: [scans](https://sagbot.app/docs/scan-api#timeouts), [reports](https://sagbot.app/docs/scan-api#reports), [checks and lookups](https://sagbot.app/docs/visibility-api#check).
 
 ## OpenAPI
 

@@ -26,6 +26,7 @@ Scans a site: Agent-ready and Answer-ready scores, and every failed or partial c
 | `rescan` | boolean | `true` scans again instead of reusing a recent result. Default `false` |
 | `private` | boolean | `true` runs a private scan: always fresh, always paid ($0.085, no free daily scan, no own-domain discount), seen only by your account and SagBot admins, never on a public report page, badge, share card or in your Dashboard. Default `false` |
 | `page` | boolean | `true` with a URL whose path isn't `/`, such as `example.com/pricing`, scans that exact page instead of the homepage. Default `false` |
+| `idempotencyKey` | string | Your own id for this scan, 1 to 64 characters. If the call times out, call again with the same arguments and id: you get the same scan and pay once. Use a new id for a new scan |
 
 A result for the same site and type from the last 60 minutes (5 minutes if it didn't complete) is reused, for free. `rescan: true` runs a fresh scan at most once per site every 2 minutes; inside that window you get the site's newest stored scan, which may be of another `siteType`, and `rescanInSeconds`. Every call counts toward the 3 a minute, cached answers included.
 
@@ -240,6 +241,7 @@ Tool errors come back as a tool result with `isError: true` and the reason as te
 - an unreadable domain or an unknown `siteType`;
 - `Rate limit: 3 scans a minute, retry in ~60 s`;
 - the site's results are [hidden](https://sagbot.app/terms#hiding) by its owner or SagBot and you aren't its verified owner (`scan_site` and `get_latest_scan`; not charged);
+- a call with the same `idempotencyKey` is still running (`scan_site` and `create_report`): call again in a minute, nothing more is charged;
 - today's free scans are used and the balance can't pay $0.06: the message links to the Balance page;
 - `create_report` only: no agency brand yet, a balance under $1.99, a site that opted out of SagBot, or a scan that failed (refunded).
 - `explain_check` only: an unknown check id (the message names the closest ids).

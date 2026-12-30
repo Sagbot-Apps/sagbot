@@ -147,6 +147,7 @@ curl -X POST https://api.sagbot.app/v1/scan \
 
 - Only your account and SagBot admins can see it.
 - It is always a fresh scan and always paid: $0.085. It doesn't use one of the day's 3 free scans, and your own verified domains get no discount.
+- Send an `Idempotency-Key` with it: without one, every retry is a new paid scan.
 - The response is the scan above, without `report`.
 - Read it again, free, with `GET /v1/scans/latest?domain=…&private=true`. It returns your account's newest private scan of that site.
 - Other people's scans of the same domain stay public. A site's owner, or an agency with access to the client's DNS, can [verify the domain with a DNS TXT record and hide it](https://sagbot.app/terms#hiding).
@@ -171,7 +172,7 @@ curl "https://api.sagbot.app/v1/scans/latest?domain=client.com&private=true" \
 - Scans of your own verified domains are free, with no cap, unless the domain redirects to another site.
 - Other sites: the first 3 new scans a day (UTC) are free, shared with the MCP server. Each further one costs $0.06 from your balance.
 - A scan that ends with `complete: false` (the site was down or blocked us) still counts and is charged.
-- A scan that fails on our side, or is cut off, costs no money: you pay only once the result is stored. It still counts toward the day's 3 free scans, except a private scan, which never uses one.
+- A scan that fails on our side, or is cut off, costs no money: you pay only once the result is stored. It still counts toward the day's 3 free scans, except a private scan, which never uses one, and a scan that failed and was sent with an `Idempotency-Key`.
 
 When a paid scan finds the balance short, the call returns `402` with your balance in `X-Balance-USD` and the top-up page in `top_up_url`. Check the balance for free first with [`GET /v1/balance`](https://sagbot.app/docs#pricing).
 
@@ -218,7 +219,15 @@ On GitLab or any other CI with Node 22 or newer, `npx @sagbot_apps/scan@1.2.0 ex
 
 ## Timeouts in scripts and CI
 
-There is no idempotency key on `POST /v1/scan`. After a timeout, don't post again: the scan finishes anyway. Read it with `GET /v1/scans/latest` and compare `scanned_at`.
+Send an `Idempotency-Key` header (1 to 64 characters, your own id for this scan) with `POST /v1/scan` to retry safely: the same request with the same key returns the same scan and is never charged twice. `cost_usd` and `X-Cost-USD` repeat the price of the first request.
+
+- While the first request still runs, the repeat gets `409` `in_progress`. Repeat it in half a minute.
+- A scan that failed on our side, or got a `402`, frees the key: send the same one again.
+- Use a new key for every new scan. An old key keeps returning its old scan, even with `rescan: true`.
+- The key counts for one host as you send it (`www.` is another one), page, `site_type` and `private` setting. The same key with another of these is another scan. Keys of MCP calls are separate.
+- A stored result (`cached: true`) is free and doesn't use the key: the same key can still start a scan later.
+
+Without a key, don't post again after a timeout: the scan finishes anyway. Read it with `GET /v1/scans/latest` and compare `scanned_at`:
 
 ```bash
 # Scan. On a timeout (curl exit 28) read the stored result instead of posting again;
@@ -342,11 +351,12 @@ Errors use the [shared shape](https://sagbot.app/docs#errors) `{ "error": { "cod
 
 | Status | `code` | When |
 | --- | --- | --- |
-| 400 | `invalid_request` | Missing, too long or unreadable `domain`, an unknown `site_type`, or a `page` that isn't `true`, `false`, `1` or `0` |
+| 400 | `invalid_request` | Missing, too long or unreadable `domain`, an unknown `site_type`, a `page` that isn't `true`, `false`, `1` or `0`, or an `Idempotency-Key` over 64 characters |
 | 401 | `unauthorized` | Missing, unknown or revoked token |
 | 402 | `insufficient_balance` | The balance is under the price of the scan ($0.06 once today's free scans are used, $0.085 for a private scan, more on High); top up at `top_up_url` |
 | 403 | `site_hidden` | The site's results are [hidden](https://sagbot.app/terms#hiding) by its owner or SagBot and you aren't its verified owner. Not charged |
 | 404 | `no_scans_for_host` | `GET /v1/scans/latest` only: nothing stored for that site (or page) and type |
+| 409 | `in_progress` | A scan with the same `Idempotency-Key` is still running; repeat the request in half a minute. Not charged |
 | 413 | `body_too_large` | Body over 16 KB |
 | 429 | `rate_limited` | More than 3 `POST /v1/scan` calls a minute on the Standard tier (cached answers and MCP `scan_site` calls included) or 30 on High, or 60 requests a minute from your IP |
 | 502 | `upstream_error` | `POST /v1/scan` or `GET /v1/scans/latest` with `private`: "Private scan unavailable, nothing was published". The answer couldn't be confirmed private, so nothing is returned. Retry later |
