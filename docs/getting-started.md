@@ -65,7 +65,7 @@ Read the balance for free before a paid call: `GET /v1/balance` answers `{ "bala
 | 60 a minute per IP address | Authenticated requests to `api.sagbot.app` |
 | 60 a minute per account | Requests to `mcp.sagbot.app`; with a personal token, also 60 a minute per IP address. The only limit on `get_balance`, `explain_check` and `check_ai_answer`. |
 
-Over a limit, the REST API answers `429` (`rate_limited`). Wait a minute and retry.
+Over a limit, the REST API answers `429` (`rate_limited`). Wait the number of seconds in its `Retry-After` header and retry.
 
 ## Errors
 
@@ -103,6 +103,16 @@ Send an `Idempotency-Key` header with every paid `POST`: `/v1/scan`, `/v1/check`
 A scan finishes its requests within 20 seconds; give the request a timeout of at least 90 seconds to leave headroom. Without a key, don't post a scan again after a timeout: a second `POST` can start another scan and be charged again. The first one still finishes and is stored. Read it with `GET /v1/scans/latest`, which is free.
 
 How the key works for each call: [scans](https://sagbot.app/docs/scan-api#timeouts), [reports](https://sagbot.app/docs/scan-api#reports), [checks and lookups](https://sagbot.app/docs/visibility-api#check).
+
+## Versions and deprecation
+
+The version is in the path: every REST endpoint starts with `/v1`. Within `/v1` we only add: new endpoints, optional parameters, response fields and error codes. Ignore fields you don't know.
+
+A change that would break your code, such as removing or renaming an endpoint or a field, is announced in this section at least 90 days before the old form stops working. During that time the old endpoint keeps working, and its answers carry two headers: `Deprecation` (since when it is deprecated) and `Sunset` (the date it stops).
+
+Two things can change sooner: an AI engine, when its provider closes access (`GET /v1/engines` lists the current ones), and anything that has to be fixed for security. MCP tools have no version: your client reads the current list each time it connects.
+
+Nothing is deprecated now.
 
 ## OpenAPI
 
